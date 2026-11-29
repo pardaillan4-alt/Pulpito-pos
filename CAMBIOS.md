@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## 2026-11-29 (v126) — Permiso para ver existencias — chat de desarrollo
+- Nuevo permiso extra «Ver existencias del inventario» (Más › Usuarios › Permisos). Abre Más › Existencias en solo lectura: reporte de existencias, aviso de compras por registrar y descargas; sin editar costos, mínimos ni insumos (eso sigue siendo del permiso de inventario).
+
 ## 2026-11-29 (v125) — Permisos extra por usuario — chat de desarrollo
 - Más > Usuarios: botón «Permisos» en cada usuario que no es administrador. El administrador marca permisos extra además de los de su puesto: anotar gastos/nómina/ingresos, ver reportes, hacer el corte, inventario y compras, tickets, cobrar, agotados, cocina, descuentos. Se guarda en el usuario (campo `ex`, texto con las claves separadas por espacio).
 - Nuevo permiso «gastos»: abre la pestaña «Gastos» en Más con solo el cuadro de gastos, nómina, ingresos y préstamos (sin el corte en efectivo). Quien tiene «corte» también tiene «gastos». El botón 💵 de Mesas aparece con «gastos».
