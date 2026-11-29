@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 2026-11-29 (v128) — Paquete 2 de mejoras: cobro, avisos de guardado, encabezado y pantallas plegables — chat de desarrollo
+- Cobrar: secciones en orden (Productos, Descuento y propina, Forma de pago y resumen) y barra fija abajo con el total grande, el estado (cambio, lo que falta o por qué no se puede cobrar) y el botón «✓ Cobrar». La lógica del cobro no cambió.
+- Aviso cuando algo no se guarda en la nube: `fsGuard` envuelve `set`, `update`, `delete`, `add` y `onSnapshot` del SDK. Si una escritura se rechaza (permiso, cuota o dato no válido) sale un aviso rojo con «Reintentar» y una franja arriba (`#fsb`; la cola `FSQ` se guarda en localStorage `fsq`) hasta reintentar o quitarla. Si una lectura en vivo se corta (por ejemplo, cuota agotada), la franja lo explica. Lo capturado sin internet NO cuenta como falla: Firebase lo guarda y lo sube solo.
+- Corrección: los gastos fijos mensuales nunca se guardaban en la nube (Firebase no acepta listas dentro de listas y tronaba en silencio). Ahora van como `{n, m}` en `config/fijos`, solo cuando el administrador los edita; mientras tanto cada celular conserva su lista.
+- Encabezado en una línea: logo, nombre (se oculta en pantallas angostas), punto de conexión, hora, versión y «🔒 usuario» para salir.
+- Pantallas plegables (`fold`, `S.op`): Existencias agrupa el reporte por clasificador con su valor y pliega «Costo por unidad y mínimo», «Agregar concepto», «Clasificadores» y «Conceptos quitados» (también en Inventario). Recetas y Preparaciones muestran tarjetas cerradas con precio, costo y margen (`S.rx`, `rxT`) que se abren al tocarlas o al editar; «Ver preparación» abre la suya. Reporte de costos por categoría plegable; en los otros órdenes muestra los primeros 30 con «Ver los N». Las descargas de Existencias siguen trayendo todo. Alturas medidas: Existencias 13.9k→4k px, Recetas 36k→4k, Preparaciones 47k→5k, Reporte de costos 11k→1.3k.
+- Solo lectura de existencias: `exis()` corta en la marca `<!--ro-->`.
+
 ## 2026-11-29 (v127) — Paquete 1 de mejoras: pedido, cocina, Más y avisos — chat de desarrollo
 - Pedido: buscador de platillos arriba del menú (`S.mq`, `menuH`, `mBusca`). Busca sin acentos por nombre, opción o sabor/extra («tostada pulpo», «victoria michelada», «jamaica») y abre la ventana con eso ya elegido (`abrir(i,j,k)`). Los extras comunes (sin cilantro, con arroz…) solo salen si no hay otro resultado.
 - Pedido: barra fija abajo «N por enviar · $ · Enviar» (`pBar`); al tocarla abre la lista para cambiar o quitar (`tkS`, `S.tkv`). Reemplaza la barra roja de arriba y el cuadro «Por enviar» del final. Al enviar sale el aviso «📨 Enviado».
