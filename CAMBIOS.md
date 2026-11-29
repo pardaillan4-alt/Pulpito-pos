@@ -1,5 +1,16 @@
 # Registro de cambios
 
+## 2026-11-29 (v127) — Paquete 1 de mejoras: pedido, cocina, Más y avisos — chat de desarrollo
+- Pedido: buscador de platillos arriba del menú (`S.mq`, `menuH`, `mBusca`). Busca sin acentos por nombre, opción o sabor/extra («tostada pulpo», «victoria michelada», «jamaica») y abre la ventana con eso ya elegido (`abrir(i,j,k)`). Los extras comunes (sin cilantro, con arroz…) solo salen si no hay otro resultado.
+- Pedido: barra fija abajo «N por enviar · $ · Enviar» (`pBar`); al tocarla abre la lista para cambiar o quitar (`tkS`, `S.tkv`). Reemplaza la barra roja de arriba y el cuadro «Por enviar» del final. Al enviar sale el aviso «📨 Enviado».
+- Ventana de opciones: tamaños y extras en dos columnas; cantidad y «Agregar · $precio» fijos abajo (`.shx`, `.shb`, `.shf`). Editar desde la lista regresa a la lista al guardar.
+- Cocina: una tarjeta por mesa con sus platillos, cada uno con «Listo», y «✓ Todo listo» (`lisK`); «Nuevo» en lo que llegó hace menos de 90 s. Después de «Listo» sale «Deshacer» 8 s (`desL`: regresa a pendiente y borra `dt`).
+- Cocina: suena y vibra cuando llega un platillo nuevo, solo en el celular que está en la pantalla Cocina (`kNew`, `ding`; respeta el filtro de estación). El teléfono pide un toque para permitir sonido: botón «🔔 Activar sonido». La pantalla no se apaga mientras se ve Cocina (`wlSet`, Wake Lock); se puede quitar. Ajustes por celular (`CFG.ksnd`, `CFG.kwl`).
+- Más: abre una pantalla con secciones (Caja, Inventario, Reportes y costos, Ajustes) y botones grandes (`masH`, `MAS`); cada pantalla tiene «← Más» y tocar «Más» regresa a las secciones. Se quitó el `mas()` viejo que ya no se usaba.
+- Avisos: `S.msg` ahora es un aviso flotante abajo (`toast`, `#toast`) que se quita solo; los errores salen en rojo y duran más. Ya no hay avisos con «OK» dentro de las pantallas.
+- Firebase: pagos y movimientos usan una sola lectura en vivo de 7 días (antes una de hoy y otra de 7 días); `S.pag` y `S.movs` salen filtrando por hoy. Sigue filtrado por fecha (regla de cuota).
+- Corrección: el contador «Sincronizando N registros» usaba `S.pd`, que también usa el editor de procedimientos; ahora `S.npd`.
+
 ## 2026-11-29 (v126) — Permiso para ver existencias — chat de desarrollo
 - Nuevo permiso extra «Ver existencias del inventario» (Más › Usuarios › Permisos). Abre Más › Existencias en solo lectura: reporte de existencias, aviso de compras por registrar y descargas; sin editar costos, mínimos ni insumos (eso sigue siendo del permiso de inventario).
 
