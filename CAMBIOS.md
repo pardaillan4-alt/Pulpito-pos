@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 2026-11-29 (v129) — Paquete 3 de mejoras: menú limpio, «Más pedidos», confirmaciones del POS, botones peligrosos aparte y respaldo semanal — chat de desarrollo
+- Pedido: las tarjetas del menú ya no muestran minutos de preparación ni «desde $0» (`pzDe`: precio único, o «desde» el menor precio mayor a $0). Nueva categoría «⭐ Más pedidos» (`masPed`) con los 12 platillos más vendidos de los últimos 7 días, calculada con los cobros ya cargados (`S.pagC`, sin lecturas extra). No aparece si no hay ventas.
+- Confirmaciones: ya no se usa `confirm()` del navegador. Ventana propia (`pide`, `okc`, `cfmR`, `S.cfm`) con un botón de acción claro («Sí, anular todo», «Sí, quitar»…) y «Cancelar». Patrón: `if(!okc(mensaje,"Sí, …",()=>miFuncion(args)))return;` vuelve a llamar la función ya confirmada. Borrar compra pregunta aparte si descuenta existencias. Quitar un gasto fijo ahora también pregunta.
+- Botones peligrosos aparte: en el pedido, «Anular todo el pedido» va separado de «Reimprimir» (zona `.dz`) y pregunta antes. En Tickets, «Reabrir mesa» y «Anular venta» quedan detrás de «⋯» en cada cobro, con su mesa y hora, y preguntan antes.
+- Respaldo semanal en Excel: `xlsxB` arma un .xlsx sin librerías y `respaldoH` lo llena con Resumen, Cobros, Platillos vendidos, Caja y Cortes (últimos 7 días, de lo ya cargado), Inventario, Costos del menú, Recetas y Gastos fijos. Botones «Compartir» (WhatsApp, Drive) y «Descargar» en Más › Configuración (administrador). Arriba de «Más» sale «Respaldo semanal pendiente» si este celular no ha respaldado en 7 días (`CFG.bk`).
+- Detalles: «1 listo» en singular; montos negativos como «-$100» (`pr`, `p2`).
+
 ## 2026-11-29 (v128) — Paquete 2 de mejoras: cobro, avisos de guardado, encabezado y pantallas plegables — chat de desarrollo
 - Cobrar: secciones en orden (Productos, Descuento y propina, Forma de pago y resumen) y barra fija abajo con el total grande, el estado (cambio, lo que falta o por qué no se puede cobrar) y el botón «✓ Cobrar». La lógica del cobro no cambió.
 - Aviso cuando algo no se guarda en la nube: `fsGuard` envuelve `set`, `update`, `delete`, `add` y `onSnapshot` del SDK. Si una escritura se rechaza (permiso, cuota o dato no válido) sale un aviso rojo con «Reintentar» y una franja arriba (`#fsb`; la cola `FSQ` se guarda en localStorage `fsq`) hasta reintentar o quitarla. Si una lectura en vivo se corta (por ejemplo, cuota agotada), la franja lo explica. Lo capturado sin internet NO cuenta como falla: Firebase lo guarda y lo sube solo.

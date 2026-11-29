@@ -26,3 +26,10 @@ Hay una tercera conversación de Claude que **solo lee** los datos de Firestore 
 - Desde v120 los conteos hechos en «🦐 Mariscos semanal» llevan `sem:true` en `conteos` (mismos campos por renglón). La lista de productos del conteo semanal está en `config/contsem`.
 - Desde v121: ajuste de recetas por conteos físicos (`AJ0`, `AJ`, `ajR`, `costR`, `ajNota`, documento `config/ajrec`). **No quitarlo** y no aplicar el factor dos veces: `recDe` devuelve la receta tal cual; el factor se aplica solo en `ajR(expP(...))` al descontar y en `costR` para costos. La herramienta `herramientas/calibra_recetas.py` lo recalcula con los conteos.
 - Desde v124: rendimiento de compra por insumo (`REND0`, `REND`, `rendDe` en `invAlta`; `config/ajrec.rend`). La compra guarda el peso comprado (`q`) y el rendimiento (`r`); lo que entra al inventario es `q × r`. No quitarlo.
+
+## Convenciones de la app (desde v127-v129, chat de desarrollo)
+- Avisos: asignar `S.msg="..."` muestra un aviso flotante abajo que se quita solo (los que empiezan con «No », «Escribe», «⚠»… salen en rojo). No pintar `S.msg` dentro de las pantallas. Aviso con botón: `toastA(texto,"Deshacer",fn)`.
+- Confirmaciones: no usar `confirm()`. Usar `if(!okc("¿…?","Sí, …",()=>miFuncion(args)))return;` o `pide(mensaje,"Sí, …",fn,{no,fnNo,bad})`.
+- Firebase: `fsGuard` envuelve las escrituras y lecturas en vivo; si algo se rechaza (permiso, cuota, dato no válido) sale aviso rojo con «Reintentar» y una franja arriba. No guardar listas dentro de listas (Firestore las rechaza): usar objetos, como `config/fijos` → `{l:[{n,m}]}`.
+- Pagos y movimientos: una sola lectura en vivo de 7 días (`S.pagC`, `S.movC`); `S.pag` y `S.movs` son el filtro de hoy. No agregar otra lectura de lo mismo.
+- Pantallas largas: `fold(clave,título,subtítulo,()=>contenido)` arma secciones plegables (estado en `S.op`); en Recetas, `S.rx` guarda qué tarjetas están abiertas.
