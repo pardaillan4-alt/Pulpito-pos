@@ -33,3 +33,4 @@ Hay una tercera conversación de Claude que **solo lee** los datos de Firestore 
 - Firebase: `fsGuard` envuelve las escrituras y lecturas en vivo; si algo se rechaza (permiso, cuota, dato no válido) sale aviso rojo con «Reintentar» y una franja arriba. No guardar listas dentro de listas (Firestore las rechaza): usar objetos, como `config/fijos` → `{l:[{n,m}]}`.
 - Pagos y movimientos: una sola lectura en vivo de 7 días (`S.pagC`, `S.movC`); `S.pag` y `S.movs` son el filtro de hoy. No agregar otra lectura de lo mismo.
 - Pantallas largas: `fold(clave,título,subtítulo,()=>contenido)` arma secciones plegables (estado en `S.op`); en Recetas, `S.rx` guarda qué tarjetas están abiertas.
+- Pruebas: `herramientas/pruebas/` (ver su README). Antes de subir un cambio grande, correr `t1.py` a `t6.py`; deben terminar con «FALLAS: 0».

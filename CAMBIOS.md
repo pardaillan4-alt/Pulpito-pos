@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## 2026-11-29 — Pruebas automáticas en `herramientas/pruebas` (sin cambio de versión) — chat de desarrollo
+- Seis pruebas con Playwright (celular simulado) y un Firebase de mentira (`fakefb.js`) que cubren lo hecho en v127-v129: pedido, cocina, Más, avisos, cobro, aviso de «no se guardó», pantallas plegables, confirmaciones, botones de anular y respaldo en Excel. `t4.py` y `t5.py` usan el SDK real de Firebase sin red para revisar que las escrituras comunes no manden datos inválidos. Instrucciones en `herramientas/pruebas/README.md`.
+
 ## 2026-11-29 (v129) — Paquete 3 de mejoras: menú limpio, «Más pedidos», confirmaciones del POS, botones peligrosos aparte y respaldo semanal — chat de desarrollo
 - Pedido: las tarjetas del menú ya no muestran minutos de preparación ni «desde $0» (`pzDe`: precio único, o «desde» el menor precio mayor a $0). Nueva categoría «⭐ Más pedidos» (`masPed`) con los 12 platillos más vendidos de los últimos 7 días, calculada con los cobros ya cargados (`S.pagC`, sin lecturas extra). No aparece si no hay ventas.
 - Confirmaciones: ya no se usa `confirm()` del navegador. Ventana propia (`pide`, `okc`, `cfmR`, `S.cfm`) con un botón de acción claro («Sí, anular todo», «Sí, quitar»…) y «Cancelar». Patrón: `if(!okc(mensaje,"Sí, …",()=>miFuncion(args)))return;` vuelve a llamar la función ya confirmada. Borrar compra pregunta aparte si descuenta existencias. Quitar un gasto fijo ahora también pregunta.

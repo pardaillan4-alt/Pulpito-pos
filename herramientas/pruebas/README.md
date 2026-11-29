@@ -1,0 +1,21 @@
+# Pruebas automáticas del POS
+
+Prueban el POS en un celular simulado (Chromium con Playwright), sin tocar la base de datos real.
+
+- `fakefb.js`: Firebase de mentira. Registra cada lectura en vivo y cada escritura, y permite simular fallas (`window.__FAIL`).
+- `t1.py`: pedido (buscador, barra «Por enviar», ventana de opciones), cocina, Más, avisos y lecturas de pagos y movimientos.
+- `t2.py`: flujos completos: cobrar, pendientes sin enviar, cortesía, cocina con pantalla encendida y sonido, y todas las pantallas de Más.
+- `t3.py`: cobro con barra fija, aviso de «no se guardó», encabezado y pantallas plegables.
+- `t4.py` y `t5.py`: con el Firebase REAL (sin red). Revisan que el detector de fallas no rompa nada y que las acciones comunes no manden datos inválidos.
+- `t6.py`: menú y «Más pedidos», confirmaciones del POS, botones de anular y respaldo en Excel.
+
+Cómo correrlas (Python 3 con Playwright y Chromium; `t6.py` usa openpyxl):
+
+    python3 herramientas/pruebas/t1.py                      # prueba el index.html del repositorio
+    python3 herramientas/pruebas/t1.py /ruta/a/index.html   # prueba otro archivo
+
+Para `t4.py` y `t5.py` hace falta el SDK real de Firebase 10.12.2 en esta carpeta:
+
+    cd herramientas/pruebas && npm install firebase@10.12.2
+
+(o la variable `FIREBASE_NM` con la carpeta `node_modules/firebase`). Cada prueba termina con «FALLAS: 0» si todo está bien.

@@ -1,0 +1,56 @@
+from playwright.sync_api import sync_playwright
+import os, sys, tempfile
+D = os.path.dirname(os.path.abspath(__file__))
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.normpath(os.path.join(D, '..', '..', 'index.html'))
+import sys
+NM = os.environ.get('FIREBASE_NM', os.path.join(D, 'node_modules', 'firebase')) + '/'
+AUTH = "firebase.auth=function(){return{onAuthStateChanged:function(f){setTimeout(function(){f({uid:'x',email:'prueba@x'})},0);return function(){}},signOut:function(){return Promise.resolve()}}};"
+fails = []
+def ck(c, m):
+    print(('OK   ' if c else 'FALLA') + ' ' + m)
+    if not c: fails.append(m)
+def ruta(r):
+    u = r.request.url
+    if 'firebase-app-compat.js' in u: return r.fulfill(path=NM + 'firebase-app-compat.js', content_type='application/javascript')
+    if 'firebase-firestore-compat.js' in u: return r.fulfill(path=NM + 'firebase-firestore-compat.js', content_type='application/javascript')
+    if 'firebase-auth-compat.js' in u: return r.fulfill(body=AUTH, content_type='application/javascript')
+    if u.startswith('http'): return r.abort()
+    return r.continue_()
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    pg = b.new_page(viewport={'width': 390, 'height': 844})
+    pg.route("**/*", ruta)
+    errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+    pg.goto("file://" + SRC)
+    pg.wait_for_function("window.DB!==undefined&&DB!==null||FBDONE", timeout=30000)
+    pg.wait_for_timeout(1500)
+    st = pg.evaluate("({on:S.on,db:!!DB,err:FBERR,ver:firebase.SDK_VERSION})")
+    print(st)
+    ck(st['db'], 'el POS se conecta con el Firebase real (sin red: modo local)')
+    g = pg.evaluate("(()=>{const F=firebase.firestore;return {set:!!F.DocumentReference.prototype.set.__g,upd:!!F.DocumentReference.prototype.update.__g,del:!!F.DocumentReference.prototype.delete.__g,add:!!F.CollectionReference.prototype.add.__g,qs:!!F.Query.prototype.onSnapshot.__g,ds:!!F.DocumentReference.prototype.onSnapshot.__g}})()")
+    print(g)
+    ck(all(g.values()), 'el detector quedó puesto en guardar, borrar, agregar y leer en vivo')
+    pg.evaluate("()=>{S.u={id:'a',nombre:'Jorge',rol:'admin'};S.us={a:S.u};S.v='mesas';draw()}")
+    # escritura normal -> la lectura en vivo la ve (caché local)
+    pg.evaluate("()=>{DB.collection('agot').doc('t1').set({n:'Prueba real'}).catch(()=>{})}")
+    pg.wait_for_function("S.ag&&S.ag.has('Prueba real')", timeout=10000)
+    ck(True, 'guardar normal sigue funcionando y la lectura en vivo lo recibe')
+    pg.evaluate("()=>{DB.collection('agot').doc('t1').delete().catch(()=>{})}")
+    pg.wait_for_function("!S.ag.has('Prueba real')", timeout=10000)
+    ck(True, 'borrar sigue funcionando')
+    # cobro completo con pagos (lectura en vivo con includeMetadataChanges)
+    pg.evaluate("""()=>{const n=Date.now();add({id:'r1',mesa:'9',txt:'1× Refresco Coca',s:'Barra',t:1,at:n,c:'Bebidas',n:'Refresco',bar:true,done:true,ent:true,u:'a',paid:false,vi:0,q:1,ms:[],p:32});S.mesa='9';pagar()}""")
+    pg.wait_for_timeout(500)
+    pg.evaluate("()=>{cobrar()}")
+    pg.wait_for_function("S.pag.some(p=>p.mesa=='9')", timeout=10000)
+    ck(pg.evaluate("S.pagC.some(p=>p.mesa=='9')"), 'el cobro aparece en pagos de hoy y de la semana (una sola lectura)')
+    ck(pg.evaluate("S.pend") >= 1, f'cuenta los pendientes de subir (sin red): {pg.evaluate("S.pend")}')
+    # dato no válido con el SDK real (truena al momento)
+    r = pg.evaluate("()=>{try{DB.collection('agot').doc('t2').set({n:undefined});return 'no tronó'}catch(e){return e.message.slice(0,90)}}")
+    print('dato no válido:', r)
+    pg.wait_for_timeout(200)
+    ck('no tronó' not in r and pg.is_visible('#fsb') and 'dato no válido' in pg.inner_text('#fsb'), 'un dato no válido con el SDK real se detecta y se avisa')
+    ck(not errs, f'sin errores de página {errs[:3]}')
+    b.close()
+print('\nFALLAS:', len(fails))
+for f in fails: print(' -', f)
