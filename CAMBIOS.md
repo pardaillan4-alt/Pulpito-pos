@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## 2026-11-29 — calibra_recetas.py solo usa conteos completos de Jorge (sin cambio de versión) — conversación de análisis y reportes
+- Los conteos que hace Panzón para su lista de compras no incluyen lo que está en la vitrina ni en el área de producción, así que salen un poco cortos. La calibración de recetas ahora solo usa conteos hechos por Jorge (`CONTEO_POR`); Jorge hará el conteo completo de mariscos los domingos en la noche.
+
 ## 2026-11-24 (v124) — Rendimiento de compra (pulpa de jaiba) — conversación de análisis y reportes
 - Nuevo rendimiento por insumo (`REND0`, `rendDe`; `config/ajrec.rend` lo reemplaza): al registrar una compra (`invAlta`) entra al inventario solo la parte aprovechable y el costo queda por unidad limpia. Inicial: **Pulpa de jaiba 0.85** (viene con hueso; Jorge calcula que de 1 kg quedan 800–900 g). La compra se guarda con el peso comprado y el campo `r`; `recosto` y `calibra_recetas.py` lo toman en cuenta.
 - `calibra_recetas.py` ahora actualiza `config/ajrec` con `updateMask` para no borrar `rend`.

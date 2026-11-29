@@ -30,6 +30,7 @@ UNID = ("kg", "l", "lt", "litro", "litros")   # solo insumos que se pesan/miden:
 MIN_TEO = 1.0        # consumo mínimo según recetas en el periodo para ajustar
 RANGO_OK = (0.4, 2.5)  # fuera de esto se marca para revisar, no se ajusta
 AJ0_AT = 1795543200000  # 24/11/2026 12:00 (CDMX): valores iniciales de AJ0 en index.html
+CONTEO_POR = ("muvus6h50t48",)  # solo conteos completos de Jorge (los de Panzón para su lista no incluyen vitrina ni producción)
 
 
 def post(url, data, tok=None):
@@ -120,6 +121,8 @@ def main():
     # para cada insumo, sus dos conteos más recientes dentro del periodo
     pares = {}
     for c in cn:
+        if c.get("por") not in CONTEO_POR:
+            continue
         for r in c.get("rows", []):
             pares.setdefault(r["n"], []).append((c["at"], r))
     cfg = todo(tok, "config")
