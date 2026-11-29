@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2026-11-29 (v125) — Permisos extra por usuario — chat de desarrollo
+- Más > Usuarios: botón «Permisos» en cada usuario que no es administrador. El administrador marca permisos extra además de los de su puesto: anotar gastos/nómina/ingresos, ver reportes, hacer el corte, inventario y compras, tickets, cobrar, agotados, cocina, descuentos. Se guarda en el usuario (campo `ex`, texto con las claves separadas por espacio).
+- Nuevo permiso «gastos»: abre la pestaña «Gastos» en Más con solo el cuadro de gastos, nómina, ingresos y préstamos (sin el corte en efectivo). Quien tiene «corte» también tiene «gastos». El botón 💵 de Mesas aparece con «gastos».
+- Si un usuario tiene permisos extra de Más, la pestaña «Más» se le muestra aunque su puesto no la tenga.
+
 ## 2026-11-29 — calibra_recetas.py solo usa conteos completos de Jorge (sin cambio de versión) — conversación de análisis y reportes
 - Los conteos que hace Panzón para su lista de compras no incluyen lo que está en la vitrina ni en el área de producción, así que salen un poco cortos. La calibración de recetas ahora solo usa conteos hechos por Jorge (`CONTEO_POR`); Jorge hará el conteo completo de mariscos los domingos en la noche.
 
