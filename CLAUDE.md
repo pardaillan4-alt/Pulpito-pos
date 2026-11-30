@@ -33,7 +33,7 @@ Hay una tercera conversación de Claude que **solo lee** los datos de Firestore 
 - Firebase: `fsGuard` envuelve las escrituras y lecturas en vivo; si algo se rechaza (permiso, cuota, dato no válido) sale aviso rojo con «Reintentar» y una franja arriba. No guardar listas dentro de listas (Firestore las rechaza): usar objetos, como `config/fijos` → `{l:[{n,m}]}`.
 - Pagos y movimientos: una sola lectura en vivo de 7 días (`S.pagC`, `S.movC`); `S.pag` y `S.movs` son el filtro de hoy. No agregar otra lectura de lo mismo.
 - Pantallas largas: `fold(clave,título,subtítulo,()=>contenido)` arma secciones plegables (estado en `S.op`); en Recetas, `S.rx` guarda qué tarjetas están abiertas.
-- Pruebas: `herramientas/pruebas/` (ver su README). Antes de subir un cambio grande, correr `t1.py` a `t7.py`; deben terminar con «FALLAS: 0».
+- Pruebas: `herramientas/pruebas/` (ver su README). Antes de subir un cambio grande, correr `t1.py` a `t8.py`; deben terminar con «FALLAS: 0».
 - Ramas: se trabaja solo en `main`. La rama `paquete-1` es una copia vieja del 29 nov (ya incluida en `main`); ignórala. Se puede borrar desde GitHub.
 
 ## Datos nuevos desde v130 (paquete 4, chat de desarrollo)
@@ -43,3 +43,4 @@ Hay una tercera conversación de Claude que **solo lee** los datos de Firestore 
 - `config/cierre`: lista del cierre del día `{d:"AAAA-MM-DD", k:{paso:{u,at}}, fin:{u,at,f}}` (`f` = pasos que faltaron al terminar).
 - Reportes: Mes y Año ya no leen todas las ventas; salen de `cortes.res`. El estado de resultados, la ingeniería de menú y las cortesías siguen en «📊 Ver detalle completo» (mismas funciones `edoRes`, `ingMenu`, `cortR`, `ctlC`).
 - Avisos por celular en `CFG` (localStorage `pp`): `lst` (`mias`/`todas`/`no`), `lsn` (sonido), `lnq` (ya se preguntó por notificaciones), `lu` (último usuario del celular).
+- Desde v131: `config/ajustes.com` decide si se imprime la comanda al enviar (`todo` o sin definir / `beb` solo bebidas / `no`). Usar `comM()`; `enviar(1)` ya lo respeta y `rcom` (reimprimir) imprime siempre.

@@ -37,6 +37,7 @@ PASOS = [
  ('cierre del día (v130)', "()=>{cieTog('gas');cieTog('basura');cieTog('gas');cieFin()}"),
  ('corte con resumen (v130)', "()=>{S.cj={f:'500',c:'',d:{'200':1},x:'',t:'gasto',n:'',m:'',mo:'prueba de motivo'};S.cgOk=1;corteC()}"),
  ('motivo después del corte (v130)', "()=>{S.v='mas';S.sub='cierre';const c=cieCorte();if(c){c.dif=-20;draw();const e=document.getElementById('cmot');if(e){e.value='faltó el hielo';cieMot()}}}"),
+ ('comanda: no imprimir y enviar (v131)', "()=>{setSet('com','no');S.mesa='6';S.v='mesero';draw();abrir(M.findIndex(x=>x.n=='Cerveza'));agregar();enviar(1);setSet('com','todo')}"),
  ('corte', "()=>{S.cgOk=1;corteC()}"),
 ]
 with sync_playwright() as p:

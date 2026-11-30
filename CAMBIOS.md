@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 2026-11-30 (v131) — Imprimir o no la comanda al enviar el pedido — chat de desarrollo
+- Más › Impresora › «Comanda al enviar el pedido»: 🖨 Imprimir comanda (como siempre) / 🥤 Solo bebidas / 🚫 No imprimir. Pedido de Jorge: si la cocina usa la pantalla Cocina, no hace falta imprimir la comanda. Lo cambia el administrador y vale para todos los celulares (`config/ajustes.com`: sin definir o `todo`, `beb`, `no`; `comM()`).
+- Aplica en todos los envíos (barra «📨 Enviar», lista «Por enviar» y aviso de «sin enviar»). El botón de la lista dice lo que va a pasar: «Enviar e imprimir comanda», «Enviar e imprimir bebidas» o «Enviar sin imprimir» (`comTx`). Con «Solo bebidas», si el pedido no trae bebidas no imprime una hoja vacía.
+- «🖨 Reimprimir última comanda» y «Reimprimir todo» en la mesa siguen imprimiendo siempre.
+- Detalle: los botones de «Ticket al cobrar» bajan de renglón en pantallas angostas (antes uno quedaba cortado).
+- Pruebas: nueva `t8.py`; `t5.py` revisa el ajuste con el Firebase real.
+
 ## 2026-11-29 (v130) — Paquete 4 de mejoras: aviso al mesero, agotados que se borran solos, recibir mercancía, cierre del día, pantallas más ligeras y resumen diario — chat de desarrollo
 - Aviso al mesero: cuando cocina marca «Listo», el celular de quien tomó la orden vibra, suena (tono distinto al de cocina) y muestra un aviso verde «🍽 Listo en cocina · Mesa 4: …» con «Ver mesa» (`kListo`, `lFlush`, `lAviso`, `lVer`, `lDing`). Junta lo que cocina marca en 1.4 s en un solo aviso; no avisa si cocina usa «Deshacer» enseguida, ni lo marcado en el mismo celular, ni lo ya entregado, ni lo marcado hace más de 30 min. Si el celular está bloqueado o en otra app, el aviso sale al volver o al entrar con el NIP (`LPEND`); con permiso del celular, también llega como notificación (`lNotif`, `notificationclick` en `sw.js`). Si en la mesa actual hay algo sin enviar, primero pregunta. Ajustes por celular en Más › Impresora: solo lo mío / todo / no avisar, sonido y «Probar» (`CFG.lst`, `CFG.lsn`). Tarjeta única en Mesas para activar el aviso en otra app (`notifBox`, `CFG.lnq`).
 - Agotados: cada uno guarda la hora y quién lo marcó (`agot` → `{n, at, u}`) y se vuelven a poner disponibles solos cada mañana a las 5:00 (`DIA_H`, `dia0`, `agRevisa` cada minuto; borra de la base los de días anteriores). La pantalla muestra arriba «Agotado ahora (N)» con hora y nombre, «Ya hay» por platillo y «Todo disponible». Los que ya estaban marcados sin hora se toman como de hoy.
