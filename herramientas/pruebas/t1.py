@@ -169,7 +169,7 @@ with sync_playwright() as p:
     print('Más:', secs)
     ck(len(secs) == 4, 'Más en 4 secciones')
     nb = pg.evaluate("document.querySelectorAll('.mb').length")
-    ck(nb == 14, f'están las 14 pantallas ({nb})')
+    ck(nb == 16, f'están las 16 pantallas ({nb})')
     pg.locator('.mb', has_text='Existencias').click(); pg.wait_for_timeout(200)
     ck(pg.evaluate("S.sub") == 'exis' and '← Más' in pg.inner_text('.mh'), 'abre la pantalla con «← Más» arriba')
     pg.locator('.mh .chip').click(); pg.wait_for_timeout(100)
@@ -178,7 +178,7 @@ with sync_playwright() as p:
     pg.locator('nav button[data-v="mas"]').click(); pg.wait_for_timeout(100)
     ck(pg.locator('.mg').count() == 4, 'tocar «Más» abajo/arriba regresa a las secciones')
     # permisos
-    for rol, ex, want in [('cocina', '', ['Agotados', 'Configuración']), ('mesero', 'gastos', ['Gastos', 'Configuración']), ('cajero', '', None)]:
+    for rol, ex, want in [('cocina', '', ['Cierre del día', 'Agotados', 'Configuración']), ('mesero', 'gastos', ['Gastos', 'Configuración']), ('mesero', 'recibir', ['Recibir mercancía', 'Configuración']), ('cajero', '', None)]:
         pg.evaluate(f"()=>{{S.u={{id:'z',nombre:'Prueba',rol:'{rol}',ex:'{ex}'}};S.us={{a:{{id:'a',nombre:'Jorge',rol:'admin'}},z:S.u}};S.v='mas';S.sub='';draw()}}")
         pg.wait_for_timeout(80)
         names = pg.evaluate("[...document.querySelectorAll('.mb b')].map(b=>b.textContent)")

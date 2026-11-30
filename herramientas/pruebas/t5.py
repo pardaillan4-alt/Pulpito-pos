@@ -29,6 +29,14 @@ PASOS = [
  ('gasto fijo', "()=>{S.nf='Gas';S.nfm='500';fijoAdd();fijoSet(0,1,3100);fijoDel(FIJOS.length-1)}"),
  ('usuario y permiso', "()=>{saveU({id:'u2',nombre:'Monse',rol:'cajero',h:'x'});setEx('u2','gastos',true)}"),
  ('plano', "()=>{plSave()}"),
+ ('recibir sin costo (v130)', "()=>{S.rcb={n:'Pulpo',q:'5'};recOk()}"),
+ ('poner costo (v130)', "()=>{const p=pcL()[0];S.pcf={[p.id]:{c:'900',pago:'aparte'}};pcCosto(p.id)}"),
+ ('quitar lo recibido (v130)', "()=>{S.rcb={n:'Limón',q:'1'};recOk();pcQuita(pcL()[0].id)}"),
+ ('compra sin costo e importar (v130)', "()=>{S.fi={n:'Limón',q:'2',c:'',pago:'caja'};comprar();S.imp={rows:[{sh:'Verdura',raw:'LIMON',q:2,c:30,on:true,i:'Limón',f:1,k:'limon',n:'Limón'},{sh:'Verdura',raw:'CEBOLLA',q:1,c:20,on:true,i:'Cebolla',f:1,k:'cebolla',n:'Cebolla'}],fecha:new Date().toISOString().slice(0,10),file:'prueba.xlsx',pago:'caja'};impPanel();impReg0()}"),
+ ('agotado con hora y todo disponible (v130)', "()=>{const i=M.findIndex(x=>x.n=='Pata de mula');tg(i);tgm(M.findIndex(x=>x.n=='Agua fresca'),0);agTodo()}"),
+ ('cierre del día (v130)', "()=>{cieTog('gas');cieTog('basura');cieTog('gas');cieFin()}"),
+ ('corte con resumen (v130)', "()=>{S.cj={f:'500',c:'',d:{'200':1},x:'',t:'gasto',n:'',m:'',mo:'prueba de motivo'};S.cgOk=1;corteC()}"),
+ ('motivo después del corte (v130)', "()=>{S.v='mas';S.sub='cierre';const c=cieCorte();if(c){c.dif=-20;draw();const e=document.getElementById('cmot');if(e){e.value='faltó el hielo';cieMot()}}}"),
  ('corte', "()=>{S.cgOk=1;corteC()}"),
 ]
 with sync_playwright() as p:
