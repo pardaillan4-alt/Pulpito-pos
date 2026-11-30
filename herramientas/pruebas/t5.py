@@ -38,6 +38,7 @@ PASOS = [
  ('corte con resumen (v130)', "()=>{S.cj={f:'500',c:'',d:{'200':1},x:'',t:'gasto',n:'',m:'',mo:'prueba de motivo'};S.cgOk=1;corteC()}"),
  ('motivo después del corte (v130)', "()=>{S.v='mas';S.sub='cierre';const c=cieCorte();if(c){c.dif=-20;draw();const e=document.getElementById('cmot');if(e){e.value='faltó el hielo';cieMot()}}}"),
  ('comanda: no imprimir y enviar (v131)', "()=>{setSet('com','no');S.mesa='6';S.v='mesero';draw();abrir(M.findIndex(x=>x.n=='Cerveza'));agregar();enviar(1);setSet('com','todo')}"),
+ ('aviso ntfy: guardar canal del usuario (v132)', "()=>{S.us=S.us||{};S.us.a=S.us.a||S.u;ntOn('a');S.ntu='';draw()}"),
  ('corte', "()=>{S.cgOk=1;corteC()}"),
 ]
 with sync_playwright() as p:

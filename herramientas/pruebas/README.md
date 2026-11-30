@@ -10,6 +10,7 @@ Prueban el POS en un celular simulado (Chromium con Playwright), sin tocar la ba
 - `t6.py`: menú y «Más pedidos», confirmaciones del POS, botones de anular y respaldo en Excel.
 - `t7.py`: paquete 4 (v130): aviso al mesero, agotados que se borran solos, recibir mercancía y «Por costear» (también al importar el Excel), cierre del día, pantallas más ligeras, resumen del día en el corte y reportes rápidos de mes y año.
 - `t8.py`: v131: imprimir o no la comanda al enviar (imprimir todo, solo bebidas, no imprimir) y quién puede cambiarlo.
+- `t9.py`: v132 (prueba): aviso «Listo» con la pantalla apagada por ntfy (configurar, mandar prueba, aviso al marcar listo, Deshacer, quitar).
 
 Cómo correrlas (Python 3 con Playwright y Chromium; `t6.py` usa openpyxl):
 

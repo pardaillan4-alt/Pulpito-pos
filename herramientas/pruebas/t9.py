@@ -1,0 +1,57 @@
+# v132 (prueba): aviso «Listo» al celular del mesero con la pantalla apagada, usando la app gratuita ntfy.
+from playwright.sync_api import sync_playwright
+import os, sys
+D = os.path.dirname(os.path.abspath(__file__))
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.normpath(os.path.join(D, '..', '..', 'index.html'))
+FAKE = open(D + '/fakefb.js').read()
+# registra lo que se manda a ntfy.sh sin salir a internet
+NET = "window.__N=[];const _f=window.fetch;window.fetch=function(u,o){if(String(u).startsWith('https://ntfy.sh/')){__N.push({u:String(u),b:o&&o.body});return Promise.resolve({ok:true})}return _f.apply(this,arguments)};"
+fails = []
+def ck(c, m):
+    print(('OK   ' if c else 'FALLA') + ' ' + m)
+    if not c: fails.append(m)
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    pg = b.new_page(viewport={'width': 390, 'height': 844}); pg.add_init_script(FAKE); pg.add_init_script(NET)
+    pg.route("**/*", lambda r: r.abort() if r.request.url.startswith("http") else r.continue_())
+    errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+    pg.goto("file://" + SRC); pg.wait_for_timeout(1300)
+    pg.evaluate("()=>{S.us={a:{id:'a',nombre:'Jorge',rol:'admin'},m1:{id:'m1',nombre:'Luis',rol:'mesero'},m2:{id:'m2',nombre:'Ana',rol:'mesero'},k1:{id:'k1',nombre:'Panzón',rol:'cocina'}};S.u=S.us.m1;CFG.ntq=0;CFG.lnq=1;S.v='mesas';draw()}")
+    tx = pg.inner_text('#app')
+    ck('¿Que tu celular suene aunque esté apagada la pantalla?' in tx, 'el mesero ve en Mesas la invitación a configurarlo')
+    pg.evaluate("__W.length=0"); pg.get_by_role('button', name='Configurar', exact=True).click(); pg.wait_for_timeout(100)
+    w = pg.evaluate("__W.map(x=>JSON.parse(JSON.stringify(x)))")
+    tp = pg.evaluate("S.us.m1.nt||''")
+    ck(tp.startswith('pulpito-') and len(tp) == 22, f'le crea un canal secreto ({tp})')
+    ck(w and w[0][1] == 'usuarios' and w[0][2] == 'm1' and w[0][3].get('nt') == tp and w[0][3].get('nombre') == 'Luis', 'lo guarda en su usuario sin borrar lo demás')
+    st = pg.inner_text('.sheet')
+    ck('Instala la app gratuita «ntfy»' in st and tp in st and 'Mandar prueba' in st, 'muestra los 3 pasos con el nombre del canal')
+    ck(pg.get_attribute('a:has-text("Suscribirme")', 'href') == 'ntfy://ntfy.sh/' + tp, 'el botón «Suscribirme» abre ntfy con su canal')
+    pg.get_by_role('button', name='📳 Mandar prueba').click(); pg.wait_for_timeout(200)
+    n = pg.evaluate("__N")
+    ck(len(n) == 1 and n[0]['u'].startswith('https://ntfy.sh/' + tp + '?title=') and 'priority=high' in n[0]['u'], 'la prueba se manda a su canal con prioridad alta')
+    ck('Prueba enviada' in pg.evaluate("document.getElementById('toast').innerText"), 'avisa que se mandó')
+    pg.get_by_role('button', name='Listo', exact=True).click(); pg.wait_for_timeout(80)
+    ck(pg.locator('.sheet').count() == 0 and '¿Que tu celular suene' not in pg.inner_text('#app'), 'al terminar ya no vuelve a preguntar')
+    # cocina marca listo → manda el aviso a Luis (no a Ana, que no lo configuró)
+    pg.evaluate("()=>{__N.length=0;const n=Date.now();S.lin=[{id:'l1',mesa:'4',txt:'1× Cóctel de camarón Grande',s:'Cocina',t:10,at:n-6e5,p:160,paid:false,u:'m1'},{id:'l2',mesa:'4',txt:'1× Tostada de pulpo',s:'Cocina',t:8,at:n-6e5,p:65,paid:false,u:'m1'},{id:'l3',mesa:'7',txt:'1× Caldo de camarón',s:'Cocina',t:12,at:n-3e5,p:150,paid:false,u:'m2'}];S.u=S.us.k1;S.v='cocina';draw()}")
+    pg.evaluate("()=>{lisK(0);lis('l3')}"); pg.wait_for_timeout(1000)
+    ck(pg.evaluate("__N.length") == 0, 'espera unos segundos por si cocina usa «Deshacer»')
+    pg.wait_for_timeout(3500)
+    n = pg.evaluate("__N")
+    ck(len(n) == 1 and tp in n[0]['u'] and 'Cóctel de camarón' in n[0]['b'] and 'Tostada de pulpo' in n[0]['b'] and 'Mesa%204' in n[0]['u'], f'manda un solo aviso a Luis con la Mesa 4 y sus dos platillos ({n})')
+    # deshacer a tiempo: no avisa
+    pg.evaluate("()=>{__N.length=0;S.lin.push({id:'l4',mesa:'5',txt:'1× Mojarra frita',s:'Cocina',t:12,at:Date.now(),p:190,paid:false,u:'m1'});draw();lis('l4');setTimeout(()=>desL(['l4']),1000)}")
+    pg.wait_for_timeout(4800)
+    ck(pg.evaluate("__N.length") == 0, 'si cocina usa «Deshacer», no manda aviso')
+    # administrador: botón por usuario y quitar
+    pg.evaluate("()=>{S.u=S.us.a;S.v='mas';S.sub='usu';draw()}")
+    ck(pg.locator('button:has-text("📳 Avisa")').count() == 1, 'en Usuarios se ve quién ya tiene el aviso')
+    pg.locator('button:has-text("📳 Avisa")').click(); pg.wait_for_timeout(80)
+    pg.get_by_role('button', name='Quitar este aviso').click(); pg.wait_for_timeout(80)
+    pg.evaluate("__W.length=0;cfmR(1)"); pg.wait_for_timeout(100)
+    w = pg.evaluate("__W.map(x=>JSON.parse(JSON.stringify(x)))")
+    ck(not pg.evaluate("S.us.m1.nt") and w and 'nt' not in w[0][3], 'se puede quitar')
+    ck(not errs, f'sin errores de página {errs}')
+    b.close()
+print('\nFALLAS:', len(fails), fails)

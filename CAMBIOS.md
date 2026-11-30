@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 2026-11-30 (v132, PRUEBA) — Aviso «Listo» al mesero con la pantalla apagada (app gratuita ntfy) — chat de desarrollo
+- Prueba pedida por Jorge (si no les gusta, se quita). Cuando cocina marca «Listo» (uno o «Todo listo»), 4 s después (por si usan «Deshacer») el celular de cocina manda un aviso por https://ntfy.sh al canal secreto del mesero que tomó la orden: título «Listo: Mesa 4», texto con los platillos, prioridad alta; al tocarlo abre el POS (`ntQ`, `ntMan`). Un aviso por mesero y mesa. No avisa bebidas ni lo ya entregado.
+- Cada usuario puede tener un canal secreto `usuarios.nt` («pulpito-» + 14 letras al azar, no está en el código). Se configura desde la tarjeta en Mesas («📳 ¿Que tu celular suene aunque esté apagada la pantalla?», una vez; «Ahora no» guarda `CFG.ntq`), desde Más › Impresora o desde Más › Usuarios (botón 📳 por persona). Pantalla con 3 pasos: instalar ntfy (Play Store / App Store), suscribirse (enlace `ntfy://ntfy.sh/<canal>` o copiar el nombre) y «📳 Mandar prueba» (`ntS`, `ntOn`, `ntOff`, `ntPrueba`).
+- Para quitar la prueba: borrar `ntQ(...)` en `lis` y `lisK`, y las funciones/tarjetas `nt*`.
+- Pruebas: nueva `t9.py`; `t5.py` guarda el canal con el Firebase real.
+
 ## 2026-11-30 (v131) — Imprimir o no la comanda al enviar el pedido — chat de desarrollo
 - Más › Impresora › «Comanda al enviar el pedido»: 🖨 Imprimir comanda (como siempre) / 🥤 Solo bebidas / 🚫 No imprimir. Pedido de Jorge: si la cocina usa la pantalla Cocina, no hace falta imprimir la comanda. Lo cambia el administrador y vale para todos los celulares (`config/ajustes.com`: sin definir o `todo`, `beb`, `no`; `comM()`).
 - Aplica en todos los envíos (barra «📨 Enviar», lista «Por enviar» y aviso de «sin enviar»). El botón de la lista dice lo que va a pasar: «Enviar e imprimir comanda», «Enviar e imprimir bebidas» o «Enviar sin imprimir» (`comTx`). Con «Solo bebidas», si el pedido no trae bebidas no imprime una hoja vacía.
