@@ -39,7 +39,7 @@ with sync_playwright() as p:
 
     # =============================================================== 1. aviso al mesero
     pg, errs = nueva()
-    pg.evaluate("()=>{S.u=S.us.m1;S.v='mesas';S.msg='';draw()}")
+    pg.evaluate("()=>{S.u=S.us.m1;CFG.lst='mias';S.v='mesas';S.msg='';draw()}")
     now = pg.evaluate("Date.now()")
     L = lambda i, mesa, u, done=False, **k: dict(id=i, mesa=mesa, txt='1× Cóctel de camarón Grande' if i != 'l2' else '1× Tostada de pulpo', s='Cocina', t=10, at=now - 5 * 60000, p=160, paid=False, u=u, done=done, **k)
     base = [L('l1', '4', 'm1'), L('l2', '4', 'm1'), L('l3', '7', 'm2')]

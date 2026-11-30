@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2026-11-30 (v133) — Aviso «Listo» a todos los meseros y tonos más fuertes — chat de desarrollo
+- Pedido de Jorge: todos llevan los platillos aunque no sea su mesa, así que el aviso va a todos. ntfy (pantalla apagada): cada «Listo» se manda a todos los usuarios con canal (`usuarios.nt`), un aviso por mesa, con «pidió <nombre>» y prioridad máxima (`ntQ`). Dentro de la app, por omisión avisa de todas las mesas (`CFG.lst` sin definir = todas; «Solo lo que yo pedí» sigue disponible en Impresora).
+- Tonos a elegir en Más › Impresora (por celular, `CFG.lsd`): Campana, Timbre, Alarma, Silbato y Triple pitido; más fuertes (ondas cuadradas, compresor, se repiten) y vibración más larga (`LSD`, `lDing`).
+- Pruebas: t7 y t9 actualizadas.
+
 ## 2026-11-30 (v132, PRUEBA) — Aviso «Listo» al mesero con la pantalla apagada (app gratuita ntfy) — chat de desarrollo
 - Prueba pedida por Jorge (si no les gusta, se quita). Cuando cocina marca «Listo» (uno o «Todo listo»), 4 s después (por si usan «Deshacer») el celular de cocina manda un aviso por https://ntfy.sh al canal secreto del mesero que tomó la orden: título «Listo: Mesa 4», texto con los platillos, prioridad alta; al tocarlo abre el POS (`ntQ`, `ntMan`). Un aviso por mesero y mesa. No avisa bebidas ni lo ya entregado.
 - Cada usuario puede tener un canal secreto `usuarios.nt` («pulpito-» + 14 letras al azar, no está en el código). Se configura desde la tarjeta en Mesas («📳 ¿Que tu celular suene aunque esté apagada la pantalla?», una vez; «Ahora no» guarda `CFG.ntq`), desde Más › Impresora o desde Más › Usuarios (botón 📳 por persona). Pantalla con 3 pasos: instalar ntfy (Play Store / App Store), suscribirse (enlace `ntfy://ntfy.sh/<canal>` o copiar el nombre) y «📳 Mandar prueba» (`ntS`, `ntOn`, `ntOff`, `ntPrueba`).
