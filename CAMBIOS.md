@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2026-11-30 — v135: categorías de gasto «Camioneta y gasolina» y «Propinas y fletes de compras» (conversación del curso)
+- Dos categorías nuevas de gasto de operación (`GCO`): **Camioneta y gasolina** (gasolina, balatas, servicio de la camioneta que trae la mercancía) y **Propinas y fletes de compras** (propinas a cargadores/diableros y fletes de la Central).
+- Motivo: en el cierre de noviembre cada pago de Central fue $1,000–5,600 mayor que lo capturado en inventario (~$15,900 en el mes); Jorge explicó que la diferencia es gasolina, propinas y servicios. Hay que anotarlos aparte para que no se cuenten como costo de insumos.
+- `gcat0` (clasificación de gastos viejos sin categoría) reconoce gasolina/balatas/camioneta y flete/cargador/diablero.
+
 ## 2026-11-30 (v134) — Conteo de insumos que se guardan preparados (marlin, raspa) — conversación de análisis y reportes
 - En el conteo físico (general y «Mariscos semanal»), los insumos que tienen una preparación con su nombre (ej. «※ Marlin preparado», «※ Raspa de pescado») piden dos cantidades: **Crudo** y **Preparado**. Lo preparado se convierte a su equivalente crudo con la receta de la tanda (cantidad del insumo ÷ rendimiento; marlin ×0.58, raspa ×0.95) y se suma al crudo (`prepCnt`, `cntIn`, `cntSet2`). El conteo guardado lleva además `crudo` y `prep` en el renglón. Motivo: Jorge pesa la tanda ya preparada y no cuadraba con el insumo crudo.
 
