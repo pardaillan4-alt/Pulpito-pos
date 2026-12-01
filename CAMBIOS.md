@@ -1,5 +1,16 @@
 # Registro de cambios
 
+## 2026-12-01 — v137: costo de servicio (mesa, para llevar y aceite del día) (conversación del curso)
+- Nueva tarjeta **🍽 Costo de servicio** en Recetas y costos › Preparaciones (debajo de Salsas por estilo). Son cosas que se gastan aunque no sean ingrediente de un platillo, con cantidades editables:
+  - **Por mesa en el local** (una vez por mesa, al cobrarla por completo): galletas, pan, limón, sal, mayonesa, capsu, Valentina, Yucateco verde y rojo, servilletas y chicharrón de cortesía.
+  - **Por pedido para llevar** (una vez por cobro con algo para llevar): limón, servilletas, sobres de Valentina.
+  - **Por platillo para llevar** (líneas marcadas 🥡 o de Para llevar 1-3), filtrando por categoría, platillos o tamaño: cuchara y galletas en cócteles; tenedor, pan y charola domo en platillos; pan, cuchara, vaso y tapa de ½ lt o de 1 lt en caldos; charola #066 en pescaditos y empanadas.
+  - **Por día**: aceite de freír (3 lt), al cerrar el primer corte del día.
+- Nueva preparación «※ Chicharrón de cortesía» (pasta de chicharrón + aceite).
+- Al cobrar se descuenta del inventario y el costo queda en el cobro (`pagos.sv`); el del día queda en el corte (`cortes.res.svd`). `cortes.res.sv` suma el de los cobros. Reportes › Mes muestra «🍽 Costo de servicio» y cuánto es por cuenta.
+- Reglas en `config/servicio` → `{l:[{w,n,q,c?,i?,v?}]}` (`w`: mesa/llevar/pl/dia; `v` «-Grande» = que no sea Grande). Funciones `SERV0`, `SERV`, `svList`, `svDesc`, `svDia`, `servBox`.
+- Las cantidades por defecto salen del consumo de noviembre y son ESTIMADAS; los insumos que no existen (Pan, Pasta de chicharrón, Vaso 16 oz, Tapa 16 oz) salen en rojo hasta darlos de alta.
+
 ## 2026-12-01 (v136) — Pantalla encendida también en Mesas — chat de desarrollo
 - Pedido de Jorge: Más › Configuración › «🔆 Pantalla encendida (este celular)»: «En Mesas, Pedido y Cobrar» (nuevo, `CFG.mwl`, por omisión no) y «En Cocina» (el mismo ajuste de siempre, `CFG.kwl`). Se guarda en cada celular (`wlWant`, `wlSet`).
 - Pruebas: t8 revisa el ajuste.

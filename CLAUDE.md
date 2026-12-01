@@ -14,6 +14,7 @@ Este POS lo modifican **dos conversaciones de Claude** distintas (la del desarro
 - Importar compras: pregunta cómo se pagó (caja / aparte / ya registrado en caja).
 - Ingeniería de menú (`ingMenu`, `cLin`) y control de compras capturadas (`ctlC`).
 - Cargo de opción por tamaño (`MODP`, `mpx`): campechano con pulpo al precio del cóctel de pulpo.
+- Costo de servicio (v137): `SERV0`/`SERV`, `svList`, `svDesc`, `svDia`, `servBox`, `config/servicio`, `pagos.sv`, `cortes.res.sv`/`svd`. Lo de mesa, para llevar y aceite del día NO va en recetas; no quitarlo ni moverlo a recetas. `calibra_recetas.py` no lo cuenta como consumo de recetas (galletas, limón, aceite, desechables saldrán como faltante allí: es normal).
 - Cortesías y consumo interno (`CTS`, campo `cort` en las líneas, sección `cortR` del reporte).
 - Preparaciones con costo y caldo base automático en caldos (`PREP0`, `PREPC`, `prepCU`, `expP`, `CALDO0`, `CAPSU0`, `PAELLA0`, `SWAPP`, `SALSAS`/`salsaR`, `prepBox`), guarniciones por opción (`GUARM`, `guar`, `guarNota`, `ARROZ0`).
 
