@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## 2026-11-30 (v134) — Conteo de insumos que se guardan preparados (marlin, raspa) — conversación de análisis y reportes
+- En el conteo físico (general y «Mariscos semanal»), los insumos que tienen una preparación con su nombre (ej. «※ Marlin preparado», «※ Raspa de pescado») piden dos cantidades: **Crudo** y **Preparado**. Lo preparado se convierte a su equivalente crudo con la receta de la tanda (cantidad del insumo ÷ rendimiento; marlin ×0.58, raspa ×0.95) y se suma al crudo (`prepCnt`, `cntIn`, `cntSet2`). El conteo guardado lleva además `crudo` y `prep` en el renglón. Motivo: Jorge pesa la tanda ya preparada y no cuadraba con el insumo crudo.
+
 ## 2026-11-30 (v133) — Aviso «Listo» a todos los meseros y tonos más fuertes — chat de desarrollo
 - Pedido de Jorge: todos llevan los platillos aunque no sea su mesa, así que el aviso va a todos. ntfy (pantalla apagada): cada «Listo» se manda a todos los usuarios con canal (`usuarios.nt`), un aviso por mesa, con «pidió <nombre>» y prioridad máxima (`ntQ`). Dentro de la app, por omisión avisa de todas las mesas (`CFG.lst` sin definir = todas; «Solo lo que yo pedí» sigue disponible en Impresora).
 - Tonos a elegir en Más › Impresora (por celular, `CFG.lsd`): Campana, Timbre, Alarma, Silbato y Triple pitido; más fuertes (ondas cuadradas, compresor, se repiten) y vibración más larga (`LSD`, `lDing`).
