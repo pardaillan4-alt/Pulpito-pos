@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 2026-12-01 — v138: costo de servicio con las piezas reales de cada paquete (conversación del curso)
+- Cantidades con los paquetes que confirmó Jorge (fotos): charolas #066, #835 y #855 de 50 pzas; charola 9x9 con división de 100; servilletas 500 por paquete; vasos de unicel de ½ lt tira de 25; tapas 32RL de 50 (sirven para ½ y 1 lt); vasos de plástico #8 y de 14 oz de 50.
+- Para llevar: cócteles chicos → vaso #8, grandes y bola → vaso #12/14 oz; platillos → charola 9x9 con división (domo), salvo Arroz → charola #066; quesadillas → charola #066; pescadito/órdenes con «Con todo» → charola #855, sin «Con todo» → charola #835; caldos grandes → vaso 32 oz y los demás → «Vaso unicel 16 oz», todos con «Tapa 32 oz».
+- El pan sale de las reglas: se compra a diario como gasto de caja ($2.50–3) y no está en inventario.
+- Chicharrón de cortesía con «Pasta michel 1x3» (~12 kg en noviembre).
+- Las reglas filtran por tamaño **y por opciones** del platillo (ej. «Con todo»), y pueden excluir platillos (`x`). Las reglas guardadas de v137 se reemplazan una vez por las nuevas (`SERVV`=2, campo `ver` en `config/servicio`).
+
 ## 2026-12-01 — v137: costo de servicio (mesa, para llevar y aceite del día) (conversación del curso)
 - Nueva tarjeta **🍽 Costo de servicio** en Recetas y costos › Preparaciones (debajo de Salsas por estilo). Son cosas que se gastan aunque no sean ingrediente de un platillo, con cantidades editables:
   - **Por mesa en el local** (una vez por mesa, al cobrarla por completo): galletas, pan, limón, sal, mayonesa, capsu, Valentina, Yucateco verde y rojo, servilletas y chicharrón de cortesía.
