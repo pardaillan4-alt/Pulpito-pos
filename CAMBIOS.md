@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 2026-12-01 — v139: inventario de desechables ordenado y cubiertos de 25 (conversación del curso)
+- Arreglo automático del inventario (`INSFIX`, `insFix`), lo corre una vez el administrador al abrir la app y no vuelve a escribir si ya está hecho:
+  - Une duplicados: «Termi charola #835» → «Charola #835» y «Termi tapa 32 oz» → «Tapa 32 oz» (suma existencias e historial de costo; el duplicado queda quitado y se puede restaurar). En `config/mapc` las compras con el nombre viejo ahora entran al que se queda.
+  - Unidades: charolas, tapas, charola 9x9 y vasos de plástico por «paquete»; vaso de 32 oz por «tira». Todos en la categoría Desechables.
+  - Alta de «Vaso unicel 16 oz» (tira de 25) en Desechables, con existencia 0 hasta la próxima compra.
+- Cucharas y tenedores: paquete de 25 (foto de Jorge) → 0.04 por pieza en el costo de servicio. Reglas de servicio versión 3 (`SERVV`).
+
 ## 2026-12-01 — v138: costo de servicio con las piezas reales de cada paquete (conversación del curso)
 - Cantidades con los paquetes que confirmó Jorge (fotos): charolas #066, #835 y #855 de 50 pzas; charola 9x9 con división de 100; servilletas 500 por paquete; vasos de unicel de ½ lt tira de 25; tapas 32RL de 50 (sirven para ½ y 1 lt); vasos de plástico #8 y de 14 oz de 50.
 - Para llevar: cócteles chicos → vaso #8, grandes y bola → vaso #12/14 oz; platillos → charola 9x9 con división (domo), salvo Arroz → charola #066; quesadillas → charola #066; pescadito/órdenes con «Con todo» → charola #855, sin «Con todo» → charola #835; caldos grandes → vaso 32 oz y los demás → «Vaso unicel 16 oz», todos con «Tapa 32 oz».
