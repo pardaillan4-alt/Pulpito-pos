@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## 2026-12-01 — v140: vaso de cóctel grande ahora es de 14 oz (conversación del curso)
+- «Vaso plastico #12» se muestra como «Vaso plástico 14 oz» (es el mismo insumo; se cambió de 12 a 14 oz porque el de 12 quedaba chico). Las compras que lleguen como «Vaso plastico #14» o «14 oz» entran a ese mismo insumo (`INSFIX.dn`, `INSFIX.alias`, `config/mapc`).
+
 ## 2026-12-01 — v139: inventario de desechables ordenado y cubiertos de 25 (conversación del curso)
 - Arreglo automático del inventario (`INSFIX`, `insFix`), lo corre una vez el administrador al abrir la app y no vuelve a escribir si ya está hecho:
   - Une duplicados: «Termi charola #835» → «Charola #835» y «Termi tapa 32 oz» → «Tapa 32 oz» (suma existencias e historial de costo; el duplicado queda quitado y se puede restaurar). En `config/mapc` las compras con el nombre viejo ahora entran al que se queda.
