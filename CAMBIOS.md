@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-02 (v141) — Pacotilla: las recetas descuentan en peso de bolsa (líquido 15%) — conversación de análisis y reportes
+- Nuevo factor MEDIDO fijo por insumo (`FIX0`, `FIX`, `ajMix`; `config/ajrec.fix` lo reemplaza). Se multiplica con el ajuste de conteos en `AJ`, puede ser mayor que 1 y la calibración automática no lo toca (`calibra_recetas.py` reporta esos insumos aparte).
+- **Pacotilla ×1.176**: Jorge pesó una bolsa de 1 kg y escurrida quedó en ~850 g. Se compra y se cuenta en peso de bolsa, y las recetas están en peso escurrido; con esto el inventario de pacotilla cuadra con los conteos (explica casi todo el +19% de noviembre). En Recetas se ve «Pacotilla ×1.18 (incluye líquido de la bolsa)».
+
 ## 2026-12-01 — v140: vaso de cóctel grande ahora es de 14 oz (conversación del curso)
 - «Vaso plastico #12» se muestra como «Vaso plástico 14 oz» (es el mismo insumo; se cambió de 12 a 14 oz porque el de 12 quedaba chico). Las compras que lleguen como «Vaso plastico #14» o «14 oz» entran a ese mismo insumo (`INSFIX.dn`, `INSFIX.alias`, `config/mapc`).
 

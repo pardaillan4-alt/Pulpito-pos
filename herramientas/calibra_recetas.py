@@ -99,7 +99,7 @@ def handler(src, col):
 JS = """(a)=>{const D=a.D,snap=x=>({docs:x.map(y=>({id:y.id,data:()=>JSON.parse(JSON.stringify(y.d))}))});window.catFix=()=>{};
 (eval(a.cfg))(snap(D.cfg));(eval(a.ins))(snap(D.ins));(eval(a.rec))(snap(D.rec));
 const out=[];D.L.forEach(l=>{if(l.anul)return;const r=lineRec(l);if(!r)return;let ex;try{ex=ajR(expP(recDe(r.it,r.vi,r.ms)))}catch(e){return}ex.forEach(([i,q])=>out.push([i,q*r.q,l.at]))});
-return {out,aj:AJ}}"""
+const AJF={};Object.keys(AJ).forEach(k=>{AJF[k]=AJ[k]/((typeof FIX!="undefined"&&+FIX[k]>0)?+FIX[k]:1)});return {out,aj:AJF,fix:(typeof FIX!="undefined"?FIX:{})}}"""
 
 
 async def teorico(D):
@@ -146,6 +146,14 @@ def main():
         fila = {"insumo": n, "u": r1.get("u", ""), "desde": a, "hasta": b, "compras": round(comp, 3), "mermas": round(mer, 3),
                 "recetas": round(teo, 3), "real": round(real, 3), "factor_actual": f0}
         u = str(r1.get("u", "")).lower().strip()
+        fx = float((T.get("fix") or {}).get(n) or 1)
+        if fx != 1:
+            teo_f = teo / fx  # lo que piden las recetas sin el factor medido
+            fila["nota"] = f"factor medido fijo ×{fx:.3f} (no se calibra); con él, real ÷ recetas = {real/teo:.2f}" if teo > 0 else "factor medido fijo (no se calibra)"
+            fila["real_entre_recetas"] = round(real / teo, 3) if teo > 0 else None
+            if teo > 0 and real / teo > 1 + TOL:
+                cu = float(r1.get("cu") or 0); fila["faltante"] = round(real - teo, 3); fila["faltante_pesos"] = round((real - teo) * cu, 2)
+            res.append(fila); continue
         if teo <= 0 or real <= 0:
             fila["nota"] = "sin ventas con receta o consumo real no positivo; no se ajusta"
         else:
