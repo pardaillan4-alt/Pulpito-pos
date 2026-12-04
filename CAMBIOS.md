@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## 2026-12-04 (v142) — Refresco «Valle mango» ($32) — chat de desarrollo
+- Nueva opción en Refresco (después de Valle guayaba), insumo «Valle mango» (pz) y receta que descuenta 1 pieza. Falta capturar su costo y existencias en Inventario.
+
 ## 2026-12-02 (v141) — Pacotilla: las recetas descuentan en peso de bolsa (líquido 15%) — conversación de análisis y reportes
 - Nuevo factor MEDIDO fijo por insumo (`FIX0`, `FIX`, `ajMix`; `config/ajrec.fix` lo reemplaza). Se multiplica con el ajuste de conteos en `AJ`, puede ser mayor que 1 y la calibración automática no lo toca (`calibra_recetas.py` reporta esos insumos aparte).
 - **Pacotilla ×1.176**: Jorge pesó una bolsa de 1 kg y escurrida quedó en ~850 g. Se compra y se cuenta en peso de bolsa, y las recetas están en peso escurrido; con esto el inventario de pacotilla cuadra con los conteos (explica casi todo el +19% de noviembre). En Recetas se ve «Pacotilla ×1.18 (incluye líquido de la bolsa)».
