@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## v145 — 2026-12-04 (chat de desarrollo)
+- Arreglo del inventario por el error de v142 (solo administrador): aviso «🛠 Falta revisar el inventario…» arriba en Mesas y la lista en Más › Inventario. Calcula qué insumos se movieron desde las 8:39 (platillos enviados, cobros con costo de servicio, compras, mermas y conteos de ese rato) y su vecino que recibió el descuento, más los registros 58-87 que tengan el nombre de otro insumo (también los que pudieran quedar del mismo error en v98, 3 nov, cuando se metieron Valle guayaba, Fresca y Mundet rojo en la 58). Se cuentan, se guardan en su registro correcto, se rehacen los registros con otro nombre (costo promedio con `recosto`) y el sobrante 88 queda en cero como «(sobrante 88)». Guarda un conteo con `rep:144` y marca `config/ajustes.r144`.
+- Las líneas y los cobros nuevos llevan `vr:145` (hechos con la lista corregida) para no pedir contar de más.
+- Prueba nueva `t12.py`.
+
 ## v144 — 2026-12-04 (chat de desarrollo) — CORRECCIÓN URGENTE
 - Error de v142: «Valle mango» se agregó a la mitad de la lista de insumos (`NEWI`). El documento de cada insumo en Firebase es su posición en esa lista (`dk`), así que los 29 insumos de abajo (Fresca, Mundet rojo, Squirt, Fanta, Sprite, Lechuga, Pepino, Morrón, Ajo, Cuaresmeño, Cilantro, Jícama, Epazote, Poro / apio, Zanahoria, Cebolla morada, Hierbas de olor, Tocino, Crema Lincoln, Chipotle lata, Aceite, Codillo, Cabeza de lomo, Muslo, Maíz pozolero, Salchicha, Alón, Tortillas de harina, Jamón) se guardaron en el documento del vecino desde las 8:39 a. m. del 4 dic. Aviso rojo «error not-found» cuando el vecino no existía.
 - Arreglo: «Valle mango» va al final de `NEWI` con su propio documento (`vmango`); los 88 insumos fijos regresan a su lugar.
