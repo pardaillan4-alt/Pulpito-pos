@@ -30,12 +30,13 @@ Hay una tercera conversación de Claude que **solo lee** los datos de Firestore 
 - Desde v124: rendimiento de compra por insumo (`REND0`, `REND`, `rendDe` en `invAlta`; `config/ajrec.rend`). La compra guarda el peso comprado (`q`) y el rendimiento (`r`); lo que entra al inventario es `q × r`. No quitarlo.
 
 ## Convenciones de la app (desde v127-v129, chat de desarrollo)
+- ⚠ **Insumos (`INS` + `NEWI`): NUNCA insertar ni quitar renglones a la mitad.** El documento de cada insumo fijo en `insumos` es su POSICIÓN en la lista (`dk=k=>INS[k][4]||""+k`). Un insumo nuevo va SIEMPRE al final de `NEWI`, de preferencia con su propio id en la posición 4 (ej. `["Valle mango","pz",180,0,"vmango"]`). Para dejar de usar uno, márcalo `off` desde la app; no lo borres de la lista. `t11.py` revisa el orden (v142 rompió esto y v144 lo arregló).
 - Avisos: asignar `S.msg="..."` muestra un aviso flotante abajo que se quita solo (los que empiezan con «No », «Escribe», «⚠»… salen en rojo). No pintar `S.msg` dentro de las pantallas. Aviso con botón: `toastA(texto,"Deshacer",fn)`.
 - Confirmaciones: no usar `confirm()`. Usar `if(!okc("¿…?","Sí, …",()=>miFuncion(args)))return;` o `pide(mensaje,"Sí, …",fn,{no,fnNo,bad})`.
 - Firebase: `fsGuard` envuelve las escrituras y lecturas en vivo; si algo se rechaza (permiso, cuota, dato no válido) sale aviso rojo con «Reintentar» y una franja arriba. No guardar listas dentro de listas (Firestore las rechaza): usar objetos, como `config/fijos` → `{l:[{n,m}]}`.
 - Pagos y movimientos: una sola lectura en vivo de 7 días (`S.pagC`, `S.movC`); `S.pag` y `S.movs` son el filtro de hoy. No agregar otra lectura de lo mismo.
 - Pantallas largas: `fold(clave,título,subtítulo,()=>contenido)` arma secciones plegables (estado en `S.op`); en Recetas, `S.rx` guarda qué tarjetas están abiertas.
-- Pruebas: `herramientas/pruebas/` (ver su README). Antes de subir un cambio grande, correr `t1.py` a `t9.py`; deben terminar con «FALLAS: 0».
+- Pruebas: `herramientas/pruebas/` (ver su README). Antes de subir un cambio grande, correr `t1.py` a `t11.py`; deben terminar con «FALLAS: 0».
 - Ramas: se trabaja solo en `main`. La rama `paquete-1` es una copia vieja del 29 nov (ya incluida en `main`); ignórala. Se puede borrar desde GitHub.
 
 ## Datos nuevos desde v130 (paquete 4, chat de desarrollo)

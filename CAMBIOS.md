@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## v144 — 2026-12-04 (chat de desarrollo) — CORRECCIÓN URGENTE
+- Error de v142: «Valle mango» se agregó a la mitad de la lista de insumos (`NEWI`). El documento de cada insumo en Firebase es su posición en esa lista (`dk`), así que los 29 insumos de abajo (Fresca, Mundet rojo, Squirt, Fanta, Sprite, Lechuga, Pepino, Morrón, Ajo, Cuaresmeño, Cilantro, Jícama, Epazote, Poro / apio, Zanahoria, Cebolla morada, Hierbas de olor, Tocino, Crema Lincoln, Chipotle lata, Aceite, Codillo, Cabeza de lomo, Muslo, Maíz pozolero, Salchicha, Alón, Tortillas de harina, Jamón) se guardaron en el documento del vecino desde las 8:39 a. m. del 4 dic. Aviso rojo «error not-found» cuando el vecino no existía.
+- Arreglo: «Valle mango» va al final de `NEWI` con su propio documento (`vmango`); los 88 insumos fijos regresan a su lugar.
+- Se quitan de «Reintentar» los cambios fallidos de esos insumos hechos desde las 8:39 (iban al insumo equivocado).
+- Prueba nueva `t11.py`: fija el orden de los 88 insumos; falla si alguien inserta o quita uno a la mitad.
+
 ## v143 — 2026-12-04 (chat de desarrollo)
 - Mesas: tarjeta «🍽 Por entregar» arriba, para meseros. Junta por mesa lo que ya salió de cocina y no se ha entregado (sin bebidas), con el número de mesa grande, los platillos y cuánto lleva esperando (en rojo desde 5 min). La que más espera sale primero.
 - Botón «🙋 Yo lo llevo» por mesa: todos los celulares ven «Lo lleva <nombre>»; otro mesero puede tomarlo con «Lo llevo yo».
