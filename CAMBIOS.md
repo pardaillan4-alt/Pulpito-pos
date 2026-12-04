@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## v143 — 2026-12-04 (chat de desarrollo)
+- Mesas: tarjeta «🍽 Por entregar» arriba, para meseros. Junta por mesa lo que ya salió de cocina y no se ha entregado (sin bebidas), con el número de mesa grande, los platillos y cuánto lleva esperando (en rojo desde 5 min). La que más espera sale primero.
+- Botón «🙋 Yo lo llevo» por mesa: todos los celulares ven «Lo lleva <nombre>»; otro mesero puede tomarlo con «Lo llevo yo».
+- Botón «✓ Entregado» por mesa (con «Deshacer»). Guarda quién y a qué hora entregó.
+- Cocina: el número de mesa en el encabezado de cada pedido, más grande (24 px).
+- Prueba nueva: herramientas/pruebas/t10.py.
+
 ## 2026-12-04 (v142) — Refresco «Valle mango» ($32) — chat de desarrollo
 - Nueva opción en Refresco (después de Valle guayaba), insumo «Valle mango» (pz) y receta que descuenta 1 pieza. Falta capturar su costo y existencias en Inventario.
 

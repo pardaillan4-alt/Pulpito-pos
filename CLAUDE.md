@@ -49,3 +49,4 @@ Hay una tercera conversación de Claude que **solo lee** los datos de Firestore 
 - Desde v132 (prueba): `usuarios.nt` es el canal secreto de ntfy.sh de cada usuario; el celular que marca «Listo» le manda ahí el aviso (`ntQ`). Es un servicio externo gratuito; no guardar el canal en el código.
 - Desde v133: el aviso «Listo» (en la app y por ntfy) va a todos los meseros, no solo a quien tomó la orden. Tono por celular en `CFG.lsd`.
 - Desde v141: factores MEDIDOS fijos (`FIX0`, `FIX`, `ajMix`, `config/ajrec.fix`; Pacotilla ×1.176 por el líquido de la bolsa). Se combinan con `AJ`; la calibración automática no los modifica. No quitarlos.
+- Desde v143: «Por entregar» en Mesas (`porEnt`, `entL`, `llevo`, `entM`). Campos nuevos en `lineas`: `llv` (id del mesero que dijo «Yo lo llevo»), `llva` (hora), `enta` y `entu` (hora y quién marcó «Entregado» desde esa tarjeta). Son opcionales; lo viejo sigue funcionando sin ellos.
