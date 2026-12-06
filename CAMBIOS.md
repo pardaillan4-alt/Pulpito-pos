@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## v146 — 2026-12-05 (chat de desarrollo)
+- Cocina en dos columnas en pantallas anchas (pedido de Jorge para la tablet de 8" de la cocina): con la tablet acostada (700 px o más) las comandas salen a la izquierda y a la derecha y la pantalla usa todo el ancho. Cada mesa se queda de su lado mientras tenga platillos; la nueva entra abajo del lado que tiene menos. Si un lado se queda vacío, pasan a él las comandas más nuevas del otro. En cada lado, la más vieja arriba.
+- Botón «▥ 2 columnas / ▤ 1 columna» en Cocina (solo en pantallas anchas) para elegirlo en ese aparato (`CFG.kcols`). En celulares todo sigue igual.
+- Prueba nueva `t13.py`.
+
 ## v145 — 2026-12-04 (chat de desarrollo)
 - Arreglo del inventario por el error de v142 (solo administrador): aviso «🛠 Falta revisar el inventario…» arriba en Mesas y la lista en Más › Inventario. Calcula qué insumos se movieron desde las 8:39 (platillos enviados, cobros con costo de servicio, compras, mermas y conteos de ese rato) y su vecino que recibió el descuento, más los registros 58-87 que tengan el nombre de otro insumo (también los que pudieran quedar del mismo error en v98, 3 nov, cuando se metieron Valle guayaba, Fresca y Mundet rojo en la 58). Se cuentan, se guardan en su registro correcto, se rehacen los registros con otro nombre (costo promedio con `recosto`) y el sobrante 88 queda en cero como «(sobrante 88)». Guarda un conteo con `rep:144` y marca `config/ajustes.r144`.
 - Las líneas y los cobros nuevos llevan `vr:145` (hechos con la lista corregida) para no pedir contar de más.
