@@ -36,7 +36,7 @@ Hay una tercera conversación de Claude que **solo lee** los datos de Firestore 
 - Firebase: `fsGuard` envuelve las escrituras y lecturas en vivo; si algo se rechaza (permiso, cuota, dato no válido) sale aviso rojo con «Reintentar» y una franja arriba. No guardar listas dentro de listas (Firestore las rechaza): usar objetos, como `config/fijos` → `{l:[{n,m}]}`.
 - Pagos y movimientos: una sola lectura en vivo de 7 días (`S.pagC`, `S.movC`); `S.pag` y `S.movs` son el filtro de hoy. No agregar otra lectura de lo mismo.
 - Pantallas largas: `fold(clave,título,subtítulo,()=>contenido)` arma secciones plegables (estado en `S.op`); en Recetas, `S.rx` guarda qué tarjetas están abiertas.
-- Pruebas: `herramientas/pruebas/` (ver su README). Antes de subir un cambio grande, correr `t1.py` a `t13.py`; deben terminar con «FALLAS: 0».
+- Pruebas: `herramientas/pruebas/` (ver su README). Antes de subir un cambio grande, correr `t1.py` a `t14.py`; deben terminar con «FALLAS: 0».
 - Ramas: se trabaja solo en `main`. La rama `paquete-1` es una copia vieja del 29 nov (ya incluida en `main`); ignórala. Se puede borrar desde GitHub.
 
 ## Datos nuevos desde v130 (paquete 4, chat de desarrollo)
@@ -53,3 +53,4 @@ Hay una tercera conversación de Claude que **solo lee** los datos de Firestore 
 - Desde v143: «Por entregar» en Mesas (`porEnt`, `entL`, `llevo`, `entM`). Campos nuevos en `lineas`: `llv` (id del mesero que dijo «Yo lo llevo»), `llva` (hora), `enta` y `entu` (hora y quién marcó «Entregado» desde esa tarjeta). Son opcionales; lo viejo sigue funcionando sin ellos.
 - Desde v145: arreglo del inventario del 4 dic (`r144Calc`, `r144Box`, `r144Ok`, `S.invD` = nombre de cada documento de `insumos`). `config/ajustes.r144` = ya se hizo. El conteo de ese arreglo va en `conteos` con `rep:144`. `lineas` y `pagos` nuevos llevan `vr:145`. Puede quedar un documento `insumos/88` llamado «(sobrante 88)» con `off:true`: no es un insumo, ignorarlo.
 - Desde v146: Cocina en dos columnas en pantallas anchas (`kCols`, `kAsig`, `KCOL`, clase `kw` en `body`). `CFG.kcols` = 1 o 2 por aparato (sin definir = automático, 2 desde 700 px de ancho).
+- Desde v147: sonido de Cocina con tonos a elegir (`KSD`, `kPlay(ctx,salida,tono)`, `ding(tono)`, `kAlerta`, `kFlash`, hoja `ksS`). Por aparato: `CFG.ksd` (tono; sin definir = `pitido`), `CFG.krep` (false = no repetir), `CFG.kfl` (false = sin marco). Las pruebas cambian `window.ding` para contar y `KREPMS` para no esperar 15 s. Los tonos de meseros (`LSD`/`lDing`) pasan por un limitador, no por el compresor de fábrica.

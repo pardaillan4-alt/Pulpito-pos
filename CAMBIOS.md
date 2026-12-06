@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## v147 — 2026-12-06 (chat de desarrollo)
+- Sonido de Cocina más fuerte (Jorge lo oía bajo en su tablet Fire de 8" aun con todo el volumen). Tonos nuevos de onda cuadrada entre 2 y 3 kHz, donde las bocinas chicas y el oído rinden más, casi a todo volumen: «📟 Pitido fuerte» (nuevo de fábrica), «⏰ Despertador», «🚨 Sirena» y «🔔 Suave (el de antes)». Medido en la señal con ponderación A: unos 14 dB más que el de antes.
+- Si nadie toca la pantalla, repite 2 veces más cada 15 s; un marco amarillo parpadea al llegar la comanda. Botón «🔊 Tono y volumen» en Cocina para elegir tono, repetir o no y marco o no (por aparato: `CFG.ksd`, `CFG.krep`, `CFG.kfl`), con la explicación de cómo subirle más.
+- Tonos del aviso a meseros (`LSD`) más fuertes (5 a 8 dB): el compresor con valores de fábrica los bajaba; ahora es solo un limitador.
+- Prueba nueva `t14.py`.
+
 ## v146 — 2026-12-05 (chat de desarrollo)
 - Cocina en dos columnas en pantallas anchas (pedido de Jorge para la tablet de 8" de la cocina): con la tablet acostada (700 px o más) las comandas salen a la izquierda y a la derecha y la pantalla usa todo el ancho. Cada mesa se queda de su lado mientras tenga platillos; la nueva entra abajo del lado que tiene menos. Si un lado se queda vacío, pasan a él las comandas más nuevas del otro. En cada lado, la más vieja arriba.
 - Botón «▥ 2 columnas / ▤ 1 columna» en Cocina (solo en pantallas anchas) para elegirlo en ese aparato (`CFG.kcols`). En celulares todo sigue igual.
