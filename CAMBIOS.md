@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## v148 — 2026-12-06 (chat de desarrollo)
+- Corregir un «Listo» de cocina después del «Deshacer» (a cocina le pasó con «Todo listo» de 2 mesas): botón «↺ Corregir un listo» en Cocina (sale solo cuando hay algo que corregir). Muestra lo marcado listo en la última hora que no se ha entregado, por mesa y lo más reciente primero; «↺ Regresar» por platillo o «↺ Regresar toda la mesa». Pide confirmación con la mesa y los platillos.
+- Al regresar: vuelve a pendiente en Cocina, se quita de «Por entregar» y el «Yo lo llevo», se guarda quién y a qué hora (`lineas.rvu`, `lineas.rva`) y, si ya se había avisado «Listo» por ntfy, avisa a los meseros «↺ No está listo».
+- El «Deshacer» de Cocina dura 15 s (antes 8) y usa lo mismo.
+- Prueba nueva `t15.py`.
+
 ## v147 — 2026-12-06 (chat de desarrollo)
 - Sonido de Cocina más fuerte (Jorge lo oía bajo en su tablet Fire de 8" aun con todo el volumen). Tonos nuevos de onda cuadrada entre 2 y 3 kHz, donde las bocinas chicas y el oído rinden más, casi a todo volumen: «📟 Pitido fuerte» (nuevo de fábrica), «⏰ Despertador», «🚨 Sirena» y «🔔 Suave (el de antes)». Medido en la señal con ponderación A: unos 14 dB más que el de antes.
 - Si nadie toca la pantalla, repite 2 veces más cada 15 s; un marco amarillo parpadea al llegar la comanda. Botón «🔊 Tono y volumen» en Cocina para elegir tono, repetir o no y marco o no (por aparato: `CFG.ksd`, `CFG.krep`, `CFG.kfl`), con la explicación de cómo subirle más.
