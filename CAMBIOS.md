@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## v150 — 2026-12-07 (chat de desarrollo)
+- Plano del local: las mesas ocupadas (luz ámbar o verde) parpadean suave para verlas aunque el plano se vea chico; las que tienen aviso de cobro siguen con su parpadeo rojo más rápido. Para llevar ocupado también parpadea.
+
 ## v149 — 2026-12-07 (chat de desarrollo)
 - Tostada: extra «Diabla» a $15 en Preparación y extras (descuenta la salsa diabla como los demás platillos a la diabla).
 
