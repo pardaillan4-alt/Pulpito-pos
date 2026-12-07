@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## v151 — 2026-12-07 (chat de desarrollo)
+- Plano: el parpadeo de las mesas ocupadas brilla más (Jorge lo vio tenue): marco más grueso y de color más vivo, con resplandor, que crece y se encoge además de prender y apagar.
+
 ## v150 — 2026-12-07 (chat de desarrollo)
 - Plano del local: las mesas ocupadas (luz ámbar o verde) parpadean suave para verlas aunque el plano se vea chico; las que tienen aviso de cobro siguen con su parpadeo rojo más rápido. Para llevar ocupado también parpadea.
 
