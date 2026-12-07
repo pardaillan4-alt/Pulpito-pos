@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## v149 — 2026-12-07 (chat de desarrollo)
+- Tostada: extra «Diabla» a $15 en Preparación y extras (descuenta la salsa diabla como los demás platillos a la diabla).
+
 ## v148 — 2026-12-06 (chat de desarrollo)
 - Corregir un «Listo» de cocina después del «Deshacer» (a cocina le pasó con «Todo listo» de 2 mesas): botón «↺ Corregir un listo» en Cocina (sale solo cuando hay algo que corregir). Muestra lo marcado listo en la última hora que no se ha entregado, por mesa y lo más reciente primero; «↺ Regresar» por platillo o «↺ Regresar toda la mesa». Pide confirmación con la mesa y los platillos.
 - Al regresar: vuelve a pendiente en Cocina, se quita de «Por entregar» y el «Yo lo llevo», se guarda quién y a qué hora (`lineas.rvu`, `lineas.rva`) y, si ya se había avisado «Listo» por ntfy, avisa a los meseros «↺ No está listo».
