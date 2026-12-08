@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## v152 — 2026-12-08 (chat de desarrollo)
+- Tickets: «💳 Cambiar forma de pago» en el menú «⋯» de cada cobro (mismo permiso que anular), para cuando se cobró como efectivo y fue tarjeta (o al revés, o mixto). Pide confirmación; solo cobros del corte abierto (si ya está en un corte cerrado, hay que reabrirlo). El corte de caja se ajusta solo. Se guarda el cambio en `pagos.mch` {de, a, u, at} y el ticket muestra «✎ antes …».
+
 ## v151 — 2026-12-07 (chat de desarrollo)
 - Plano: el parpadeo de las mesas ocupadas brilla más (Jorge lo vio tenue): marco más grueso y de color más vivo, con resplandor, que crece y se encoge además de prender y apagar.
 

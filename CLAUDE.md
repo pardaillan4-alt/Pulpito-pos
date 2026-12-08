@@ -36,7 +36,7 @@ Hay una tercera conversación de Claude que **solo lee** los datos de Firestore 
 - Firebase: `fsGuard` envuelve las escrituras y lecturas en vivo; si algo se rechaza (permiso, cuota, dato no válido) sale aviso rojo con «Reintentar» y una franja arriba. No guardar listas dentro de listas (Firestore las rechaza): usar objetos, como `config/fijos` → `{l:[{n,m}]}`.
 - Pagos y movimientos: una sola lectura en vivo de 7 días (`S.pagC`, `S.movC`); `S.pag` y `S.movs` son el filtro de hoy. No agregar otra lectura de lo mismo.
 - Pantallas largas: `fold(clave,título,subtítulo,()=>contenido)` arma secciones plegables (estado en `S.op`); en Recetas, `S.rx` guarda qué tarjetas están abiertas.
-- Pruebas: `herramientas/pruebas/` (ver su README). Antes de subir un cambio grande, correr `t1.py` a `t15.py`; deben terminar con «FALLAS: 0».
+- Pruebas: `herramientas/pruebas/` (ver su README). Antes de subir un cambio grande, correr `t1.py` a `t16.py`; deben terminar con «FALLAS: 0».
 - Ramas: se trabaja solo en `main`. La rama `paquete-1` es una copia vieja del 29 nov (ya incluida en `main`); ignórala. Se puede borrar desde GitHub.
 
 ## Datos nuevos desde v130 (paquete 4, chat de desarrollo)
@@ -55,3 +55,4 @@ Hay una tercera conversación de Claude que **solo lee** los datos de Firestore 
 - Desde v146: Cocina en dos columnas en pantallas anchas (`kCols`, `kAsig`, `KCOL`, clase `kw` en `body`). `CFG.kcols` = 1 o 2 por aparato (sin definir = automático, 2 desde 700 px de ancho).
 - Desde v147: sonido de Cocina con tonos a elegir (`KSD`, `kPlay(ctx,salida,tono)`, `ding(tono)`, `kAlerta`, `kFlash`, hoja `ksS`). Por aparato: `CFG.ksd` (tono; sin definir = `pitido`), `CFG.krep` (false = no repetir), `CFG.kfl` (false = sin marco). Las pruebas cambian `window.ding` para contar y `KREPMS` para no esperar 15 s. Los tonos de meseros (`LSD`/`lDing`) pasan por un limitador, no por el compresor de fábrica.
 - Desde v148: regresar a cocina un «Listo» (`kRev(ids)` sin confirmación, `kRevQ(ids)` con confirmación, lista `kRecL`, hoja `krvS`; solo lo no entregado y marcado en la última hora). Campos nuevos en `lineas`: `rvu` y `rva` (quién y cuándo lo regresó a cocina); al regresar se borran `dt`, `llv` y `llva`. `toastA(texto,botón,fn,ms)` acepta duración (Cocina usa 15 s).
+- Desde v152: cambiar forma de pago de un cobro (`mpAbre`, `mpBox`, `mpQ`), solo si el cobro es posterior al último corte sin `reab`. Campo nuevo `pagos.mch` = {de, a, u, at} (último cambio); `met`, `ef`, `tj` quedan con lo corregido.
