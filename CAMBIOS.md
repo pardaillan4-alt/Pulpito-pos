@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## v153 — 2026-12-08 (chat de reportes y compras)
+- Caldo combinado: descuenta 2 pescaditos el chico y 3 el grande (antes 1 y 2). Jorge lo confirmó; explicaba el faltante de pescadito (17 pz la semana 30 nov–6 dic, 2 pz el 8 dic). Caldo de pescado sigue 3/4.
+- Pacotilla: factor del líquido de la bolsa ×1.176 → ×1.10 (`FIX0` y `config/ajrec.fix`). Desde la compra del 4 dic sobraba ~7-10%: las bolsas nuevas traen menos líquido. Revisar la próxima semana.
+
 ## v152 — 2026-12-08 (chat de desarrollo)
 - Tickets: «💳 Cambiar forma de pago» en el menú «⋯» de cada cobro (mismo permiso que anular), para cuando se cobró como efectivo y fue tarjeta (o al revés, o mixto). Pide confirmación; solo cobros del corte abierto (si ya está en un corte cerrado, hay que reabrirlo). El corte de caja se ajusta solo. Se guarda el cambio en `pagos.mch` {de, a, u, at} y el ticket muestra «✎ antes …».
 

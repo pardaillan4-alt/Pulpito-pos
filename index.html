@@ -806,7 +806,7 @@ const RC={
 "Pata de mula":[["Pata de mula",[6,12]]],
 "Caldo de camarón":[["Camarón para caldo",[.115,.161]]],
 "Caldo de pescado":[["Pescadito",[3,4]],["Almeja",[.066,.088]]],
-"Caldo combinado":[["Camarón para caldo",[.069,.092]],["Jaiba entera",[.085,.16]],["Almeja",[.066,.095]],["Pescadito",[1,2]]],
+"Caldo combinado":[["Camarón para caldo",[.069,.092]],["Jaiba entera",[.085,.16]],["Almeja",[.066,.095]],["Pescadito",[2,3]]],
 "Consomé":[["Almeja",[0,.088,0,.088]],["Pulpa de jaiba",[0,0,.05,.05]]],
 "Sopas":[["Pacotilla",[.06,.04]],["Pulpo",[.05,.04]],["Caracol",[.04,0]],["Ostión",[.06,.04]],["Jaiba entera",[.16,.16]],["Almeja",[.066,0]],["Camarón para caldo",[.069,0]],["Pescadito",[1,0]],["Queso Oaxaca",[0,.08]]],
 "Mojarra":[["Mojarra",1],["Pacotilla",[0,0,.03,0]],["Pulpo",[0,0,.03,0]],["Surimi",[0,0,.03,0]],["Queso Oaxaca",[0,0,0,.065]]],
@@ -1203,7 +1203,7 @@ function prepCU(n,d){const P=PREPC[n];if(!P||(d||0)>4)return 0;return prepIng(n)
 // Ajuste de recetas por conteos físicos: factor por insumo que multiplica lo que descuentan TODAS las recetas (1 = sin ajuste). Solo se baja (≤1): si se usa MÁS de lo que dice la receta no se ajusta, se reporta como faltante para que no se oculten mermas o robos. AJ0 = valores iniciales (análisis 10-22 nov, a medio camino del dato real); config/ajrec los reemplaza.
 const AJ0={"Pulpo":.86,"Almeja":.82,"Jaiba entera":.83,"Caracol":.73,"Camarón para caldo":.91,"Retazo":.89,"Cabeza de Camaron":.89,"Pata de mula":.93};let AJ={...AJ0},AJN="";
 // Factores MEDIDOS fijos (v135): no los toca la calibración automática y pueden ser >1. Pacotilla: la bolsa trae líquido; 1 kg de bolsa = 0.85 kg escurrido (medido por Jorge el 2 dic 2026), así que cada receta descuenta ×1.176 en peso de bolsa. config/ajrec.fix los reemplaza.
-const FIX0={"Pacotilla":1.176};let FIX={...FIX0};const ajMix=()=>{Object.keys(FIX).forEach(k=>{const f=+FIX[k];if(f>0)AJ[k]=(AJ[k]>0?AJ[k]:1)*f})};ajMix();
+const FIX0={"Pacotilla":1.10};let FIX={...FIX0};const ajMix=()=>{Object.keys(FIX).forEach(k=>{const f=+FIX[k];if(f>0)AJ[k]=(AJ[k]>0?AJ[k]:1)*f})};ajMix();
 const ajR=r=>r.map(([i,q])=>[i,AJ[i]>0?+(q*AJ[i]).toFixed(5):q]),costR=r=>ajR(expP(r)).reduce((a,[i,q])=>a+q*costo(i),0),ajNota=r=>{const L=expP(r).map(([i])=>i).filter(i=>AJ[i]>0&&AJ[i]!=1);return L.length?`<p class="mut" style="margin:4px 0">⚖ Ajustado por conteos físicos: ${L.map(i=>lab(i)+" ×"+(+AJ[i]).toFixed(2)+(FIX[i]&&FIX[i]!=1?" (incluye líquido de la bolsa)":"")).join(", ")}${AJN?" · "+AJN:""}</p>`:""};
 function expP(r,d){d=d||0;const o=[];r.forEach(([i,q])=>{if(PREPC[i]&&d<5){const P=PREPC[i];expP(prepIng(i).filter(x=>!x[2]).map(([a,b])=>[a,b*q/(P.r||1)]),d+1).forEach(x=>o.push(x))}else o.push([i,q])});const m={};o.forEach(([i,q])=>m[i]=(m[i]||0)+q);return Object.entries(m).map(([i,q])=>[i,+q.toFixed(5)])}
 const prepOut=P=>{const o={};Object.entries(P).forEach(([k,v])=>o[k]={u:v.u||"",r:v.r||1,ing:(v.ing||[]).map(([i,q])=>({i,q}))});return o},prepIn=m=>{const o={};Object.entries(m||{}).forEach(([k,v])=>{if(v&&Array.isArray(v.ing))o[k]={u:v.u,r:v.r,ing:v.ing.map(x=>Array.isArray(x)?x:[x.i,x.q])}});return o};
