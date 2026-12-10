@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pide para recoger · El Pulpito Pirata</title>
+<meta name="description" content="Arma tu pedido de mariscos en El Pulpito Pirata, pasa a recogerlo y paga al recoger. Coyoacán, CDMX.">
+<meta name="theme-color" content="#0b2a43">
+<meta property="og:title" content="Pide para recoger · El Pulpito Pirata">
+<meta property="og:description" content="Cócteles, tostadas, caldos y platillos del mar. Arma tu pedido y pasa por él.">
+<meta property="og:image" content="../icon-512.png">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Pirata+One&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2a43;--deep:#061a2b;--sea:#0f4c6e;--sand:#f3ead2;--paper:#fffaf0;--gold:#e2b25c;--coral:#e8603c;--red:#c8402a;--ok:#1f8a55;--ink:#0b2a43;--mut:#5d6f7c;--line:#e3d6b4}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.5 "Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:110px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.1;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* encabezado */
+.hd{background:linear-gradient(170deg,#0b2a43 0%,#08304d 60%,#061a2b 100%);color:var(--sand);padding:18px 0 22px}
+.hd .wrap{display:flex;gap:14px;align-items:center}
+.hd img{width:62px;height:62px;border-radius:50%;background:#fff;border:2px solid var(--gold);flex:none;object-fit:cover}
+.hd b{display:block;font:400 28px/1 "Pirata One",serif;letter-spacing:.5px}
+.hd h1{font-size:15px;font-family:"Outfit",sans-serif;font-weight:500;color:#c9d6df;margin-top:6px}
+.est{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:5px 12px 5px 10px;border-radius:999px;background:rgba(255,255,255,.08);font-size:14px;color:var(--sand)}
+.est i{width:9px;height:9px;border-radius:50%;background:#7a8794}
+.est.on i{background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.2)}
+.how{background:var(--paper);border-bottom:1px solid var(--line)}
+.how .wrap{display:flex;gap:18px;padding-top:12px;padding-bottom:12px;font-size:14.5px;color:var(--mut);overflow-x:auto}
+.how span{flex:none}
+.how b{color:var(--ink);font-weight:600}
+
+/* categorías */
+.cats{position:sticky;top:0;z-index:5;background:var(--sand);border-bottom:1px solid var(--line)}
+.cats .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.cats .wrap::-webkit-scrollbar{display:none}
+.cat{flex:none;border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+.cat[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--sand)}
+
+/* menú */
+.sec{padding-top:18px}
+.sec h2{font-size:26px;font-weight:800;margin:6px 0 8px}
+.it{display:flex;width:100%;text-align:left;justify-content:space-between;align-items:center;gap:14px;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 2px}
+.it:hover b{color:var(--sea)}
+.it b{display:block;font:600 19px/1.2 "Fraunces",serif}
+.it small{display:block;color:var(--mut);font-size:14.5px;margin-top:3px;line-height:1.35}
+.it .p{flex:none;font-weight:700;font-size:16px;white-space:nowrap}
+.it .p em{font-style:normal;font-weight:500;color:var(--mut);font-size:13px;display:block;text-align:right}
+.it.ag{opacity:.45}
+.it .n{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--coral);color:#fff;font:700 13px "Outfit";margin-left:6px;padding:0 6px;vertical-align:2px}
+
+/* barra del pedido */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--sand) 70%,rgba(243,234,210,0))}
+.bar button{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:732px;margin:0 auto;border:0;border-radius:16px;padding:16px 20px;background:var(--navy);color:var(--sand);font-weight:700;font-size:17px;box-shadow:0 14px 30px -12px rgba(6,26,43,.6)}
+.bar button span:last-child{color:var(--gold)}
+
+/* hojas */
+.sh{position:fixed;inset:0;z-index:30;background:rgba(6,26,43,.55);display:flex;align-items:flex-end;justify-content:center}
+.sh>div{background:var(--paper);width:100%;max-width:640px;max-height:92vh;max-height:92dvh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;animation:up .22s ease-out}
+@media (prefers-reduced-motion:reduce){.sh>div{animation:none}}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.shb{overflow-y:auto;padding:20px 20px 8px}
+.shb h2{font-size:25px;font-weight:800;padding-right:44px}
+.x{position:absolute;margin-left:auto;right:16px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--sand);font-size:22px;line-height:1}
+.shh{position:relative}
+.lb{font-weight:700;margin:18px 0 6px;display:block}
+.lb small{font-weight:400;color:var(--mut)}
+.op{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;margin:6px 0}
+.op[aria-pressed="true"],.op[aria-checked="true"]{border-color:var(--navy);background:var(--navy);color:var(--sand)}
+.op:disabled{opacity:.4;text-decoration:line-through}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops .op{width:auto;margin:0;padding:9px 13px;border-radius:999px;font-size:15px;gap:6px}
+.ops .op span:last-child{color:var(--coral);font-weight:600}
+.ops .op[aria-pressed="true"] span:last-child{color:var(--gold)}
+.in{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px}
+.in:focus{border-color:var(--navy);outline:none}
+.ft{display:flex;gap:12px;align-items:center;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:4px;flex:none}
+.qty button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:22px;line-height:1}
+.qty b{min-width:26px;text-align:center;font-size:19px}
+.go{flex:1;border:0;border-radius:14px;padding:15px;background:var(--coral);color:#fff;font-weight:700;font-size:17px}
+.go:disabled{background:#c9bfa6;color:#fff}
+
+/* la comanda */
+.tkt{background:#fff;margin:14px -4px 4px;padding:16px 16px 22px;border-radius:6px 6px 0 0;position:relative;box-shadow:0 1px 0 var(--line)}
+.tkt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:linear-gradient(-45deg,transparent 7px,#fff 0) 0 0/14px 14px repeat-x,linear-gradient(45deg,transparent 7px,#fff 0) 0 0/14px 14px repeat-x}
+.tkt h3{font:400 22px/1 "Pirata One",serif;text-align:center;letter-spacing:.5px}
+.tkt .sub{text-align:center;color:var(--mut);font-size:13px;margin:4px 0 10px;border-bottom:1.5px dashed #cfc5ad;padding-bottom:10px}
+.ln{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px dashed #e4dcc6}
+.ln b{font-weight:600}
+.ln small{color:var(--mut);grid-column:1}
+.ln .lq{grid-column:1/3;display:flex;gap:8px;align-items:center}
+.ln .lq button{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px;font-size:15px}
+.ln .lq .qn{min-width:22px;text-align:center;font-weight:700}
+.ln .lq .rm{margin-left:auto;color:var(--red);border-color:transparent;background:none}
+.tot{display:flex;justify-content:space-between;font:800 22px "Fraunces",serif;padding-top:12px}
+.pay{font-size:14.5px;color:var(--mut);margin:6px 0 0}
+.err{color:var(--red);font-size:14.5px;margin:6px 0 0}
+.note{background:#fdf1e3;border-left:4px solid var(--coral);padding:10px 12px;border-radius:8px;font-size:15px;margin:14px 0 0}
+
+/* estado del pedido */
+.st{background:var(--paper);border-radius:22px;margin:22px auto;padding:26px 22px;text-align:center;max-width:560px;box-shadow:0 20px 40px -24px rgba(6,26,43,.5)}
+.st .big{font-size:52px;line-height:1}
+.st h2{font-size:28px;font-weight:800;margin:12px 0 6px}
+.st p{color:var(--mut);margin:6px 0}
+.st .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:14px 4px 0;padding:13px 20px;border-radius:999px;border:0;background:var(--navy);color:var(--sand);font-weight:600;text-decoration:none}
+.st .btn.l{background:none;border:1.5px solid var(--line);color:var(--ink)}
+.wait i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin:0 3px;animation:pulse 1.2s infinite ease-in-out}
+.wait i:nth-child(2){animation-delay:.2s}.wait i:nth-child(3){animation-delay:.4s}
+@keyframes pulse{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.wait i{animation:none;opacity:.8}}
+.msg{padding:40px 0;text-align:center;color:var(--mut)}
+.wa{display:inline-flex;align-items:center;gap:8px;color:var(--sea);font-weight:600;text-decoration:none;margin-top:10px}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:26px 18px 10px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header class="hd"><div class="wrap"><img src="../icon-192.png" alt=""><div><b>El Pulpito Pirata</b><h1>Pide aquí y pasa a recoger</h1><div class="est" id="est"><i></i><span>Cargando…</span></div></div></div></header>
+<div class="how"><div class="wrap"><span><b>1.</b> Arma tu pedido</span><span><b>2.</b> Te confirmamos aquí mismo</span><span><b>3.</b> Pasas por él y pagas al recoger</span></div></div>
+<main id="app"><p class="msg">Cargando el menú…</p></main>
+<footer>Av. Santa Úrsula esq. Santo Tomás 648-L 5, Pedregal de Santa Úrsula, Coyoacán · <a href="tel:+525556187180">55 5618 7180</a><br><a href="../sitio/">Conoce el restaurante</a></footer>
+<div id="ov"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="../firebase-config.js"></script>
+<script>
+"use strict";
+const TEL="5556187180",K="pw_ped",KC="pw_cart",KD="pw_dat";
+const $=s=>document.querySelector(s),esc=t=>String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"),pr=n=>"$"+Math.round(n).toLocaleString("es-MX");
+const clean=t=>String(t||"").replace(/[<>&"'`\\{}$«»\u0000-\u001f]/g," ").replace(/\s+/g," ").trim();
+const S={mn:null,err:"",cat:"",cart:[],sh:null,ped:null,send:0,fe:""};
+let DB=null,UNS=null;
+try{S.cart=JSON.parse(localStorage.getItem(KC)||"[]")}catch(e){S.cart=[]}
+let D={nom:"",tel:"",hr:"",nota:""};try{D={...D,...JSON.parse(localStorage.getItem(KD)||"{}"),hr:"",nota:""}}catch(e){}
+const svc=()=>{try{localStorage.setItem(KC,JSON.stringify(S.cart));localStorage.setItem(KD,JSON.stringify({nom:D.nom,tel:D.tel}))}catch(e){}};
+
+/* hora de la Ciudad de México */
+function ahora(){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"America/Mexico_City",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),g=t=>+(p.find(x=>x.type==t)||{}).value||0;return (g("hour")%24)*60+g("minute")}
+const mins=t=>{const a=String(t||"").split(":");return (+a[0]||0)*60+(+a[1]||0)},hh=m=>Math.floor(m/60)+":"+String(m%60).padStart(2,"0"),
+h12=m=>{const h=Math.floor(m/60),mi=String(m%60).padStart(2,"0");return (h%12||12)+":"+mi+(h<12?" a. m.":" p. m.")};
+function abierto(){const mn=S.mn;if(!mn||!mn.on)return{ok:false,t:"Por ahora no estamos recibiendo pedidos por aquí."};const a=mins(mn.h&&mn.h[0]||"10:00"),b=mins(mn.h&&mn.h[1]||"18:30"),n=ahora();
+ if(n<a)return{ok:true,pre:true,a,b,t:"Abrimos a las "+h12(a)+". Puedes dejar tu pedido para más tarde."};if(n>=b)return{ok:false,a,b,t:"Hoy ya cerramos los pedidos. Te esperamos mañana desde las "+h12(a)+"."};return{ok:true,a,b,t:"Recibimos pedidos hasta las "+h12(b)}}
+function horas(){const o=abierto();if(!o.ok)return[];const n=ahora(),L=[];let m=Math.max(o.a,n+30);m=Math.ceil(m/15)*15;for(;m<=o.b+30&&L.length<40;m+=15)L.push(m);return L}
+
+/* menú */
+const it=n=>(S.mn&&S.mn.it||[]).find(x=>x.n==n);
+const NOMV={"Orden de":"Complementos"},nv=n=>NOMV[n]||n;
+const vok=(x,i)=>x.v[i]&&!x.v[i].a;
+const modP=(x,vi,m)=>{const e=x.mx&&x.mx[m.l];return m.p+(Array.isArray(e)&&e[vi]!=null?e[vi]:0)};
+const lnP=l=>{const x=it(l.n);if(!x||!x.v[l.vi])return 0;return (x.v[l.vi].p+(x.m||[]).filter(m=>l.ms.includes(m.l)).reduce((a,m)=>a+modP(x,l.vi,m),0))*l.q};
+const lnOk=l=>{const x=it(l.n);return !!(x&&vok(x,l.vi)&&!(x.m||[]).some(m=>m.a&&l.ms.includes(m.l)))};
+const lnTx=l=>{const x=it(l.n),v=x&&x.v[l.vi];return (x?x.n:l.n)+(v&&v.l?" "+v.l:"")};
+const tot=()=>S.cart.reduce((a,l)=>a+lnP(l),0),nart=()=>S.cart.reduce((a,l)=>a+l.q,0);
+
+function vistaMenu(){const mn=S.mn,cats=(mn.cat||[]).filter(c=>mn.it.some(x=>x.c==c));if(!S.cat)S.cat=cats[0]||"";
+ const cnt=n=>S.cart.filter(l=>l.n==n).reduce((a,l)=>a+l.q,0);
+ return `<nav class="cats" aria-label="Categorías del menú"><div class="wrap">${cats.map(c=>`<button class="cat" aria-pressed="${c==S.cat}" onclick="irCat(${esc(JSON.stringify(c))})">${esc(c)}</button>`).join("")}</div></nav>
+ <div class="wrap">${cats.map(c=>`<section class="sec" id="c-${esc(c)}"><h2>${esc(c)}</h2>${mn.it.filter(x=>x.c==c).map(x=>{const vs=x.v.filter(v=>!v.a),ps=vs.map(v=>v.p).filter(p=>p>0),mi=ps.length?Math.min(...ps):0,ag=!vs.length,lbl=x.v.map(v=>v.l).filter(Boolean),n=cnt(x.n);
+  return `<button class="it${ag?" ag":""}" ${ag?"disabled":""} onclick="abre(${esc(JSON.stringify(x.n))})"><span><b>${esc(nv(x.n))}${n?`<span class="n" aria-label="${n} en tu pedido">${n}</span>`:""}</b>${lbl.length?`<small>${esc(lbl.slice(0,6).join(" · "))}${lbl.length>6?" y más":""}</small>`:""}</span><span class="p">${ag?"Agotado":mi?(ps.length>1&&Math.max(...ps)!=mi?`<em>desde</em>${pr(mi)}`:pr(mi)):""}</span></button>`}).join("")}</section>`).join("")}</div>`}
+function irCat(c){S.cat=c;document.querySelectorAll(".cat").forEach(b=>b.setAttribute("aria-pressed",b.textContent==c));const e=document.getElementById("c-"+c);if(e){const y=e.getBoundingClientRect().top+scrollY-62;scrollTo({top:y,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}}
+
+/* hoja de un platillo */
+function abre(n,j){const x=it(n);if(!x)return;const e=j!=null?S.cart[j]:null;let vi=e?e.vi:x.v.findIndex(v=>!v.a);if(vi<0)return;S.sh={k:"it",n,vi,ms:e?e.ms.slice():[],q:e?e.q:1,c:e?e.c:"",j:j!=null?j:null};pinta()}
+function shIt(){const s=S.sh,x=it(s.n);if(!x){S.sh=null;return""}const p=lnP({n:s.n,vi:s.vi,ms:s.ms,q:s.q}),mv=x.v.length>1||x.v[0].l;
+ return `<div class="sh" onclick="if(event.target==this)cierra()"><div role="dialog" aria-modal="true" aria-label="${esc(nv(x.n))}"><div class="shb shh"><button class="x" aria-label="Cerrar" onclick="cierra()">×</button><h2>${esc(nv(x.n))}</h2>
+ ${mv?`<span class="lb">Elige uno</span><div role="radiogroup">${x.v.map((v,i)=>`<button class="op" role="radio" aria-checked="${i==s.vi}" ${v.a?"disabled":""} onclick="S.sh.vi=${i};pinta()"><span>${esc(v.l||x.n)}${v.a?" · agotado":""}</span><span>${pr(v.p)}</span></button>`).join("")}</div>`:""}
+ ${x.m&&x.m.length?`<span class="lb">Preparación y extras <small>(opcional)</small></span><div class="ops">${x.m.map(m=>{const on=s.ms.includes(m.l),e=modP(x,s.vi,m);return `<button class="op" aria-pressed="${on}" ${m.a?"disabled":""} onclick="tgM(${esc(JSON.stringify(m.l))})"><span>${esc(m.l)}</span><span>${e>0?"+"+pr(e):e<0?"−"+pr(-e):""}</span></button>`}).join("")}</div>`:""}
+ <label class="lb" for="cm">Comentario <small>(opcional)</small></label><input class="in" id="cm" maxlength="80" placeholder="Ej. bien dorado, salsa aparte" value="${esc(s.c)}" oninput="S.sh.c=this.value">
+ </div><div class="ft"><div class="qty"><button aria-label="Uno menos" onclick="S.sh.q=Math.max(1,S.sh.q-1);pinta()">−</button><b aria-live="polite">${s.q}</b><button aria-label="Uno más" onclick="S.sh.q=Math.min(30,S.sh.q+1);pinta()">+</button></div><button class="go" onclick="agrega()">${s.j!=null?"Guardar":"Agregar"} · ${pr(p)}</button></div></div></div>`}
+function tgM(l){const a=S.sh.ms,i=a.indexOf(l);if(i>=0)a.splice(i,1);else a.push(l);pinta()}
+function agrega(){const s=S.sh,l={n:s.n,vi:s.vi,ms:s.ms,q:s.q,c:clean(s.c).slice(0,80)};if(s.j!=null)S.cart[s.j]=l;else{const k=S.cart.findIndex(o=>o.n==l.n&&o.vi==l.vi&&o.c==l.c&&o.ms.slice().sort().join()==l.ms.slice().sort().join());if(k>=0)S.cart[k].q=Math.min(30,S.cart[k].q+l.q);else S.cart.push(l)}svc();S.sh=null;pinta()}
+function cierra(){S.sh=null;pinta()}
+
+/* el pedido */
+function shCart(){const o=abierto(),H=horas(),bad=S.cart.filter(l=>!lnOk(l)),t=tot();if(D.hr&&!H.includes(mins(D.hr)))D.hr="";if(o.pre&&!D.hr&&H.length)D.hr=hh(H[0]);
+ const can=o.ok&&S.cart.length&&!bad.length&&clean(D.nom).length>1&&D.tel.replace(/\D/g,"").length==10&&!S.send;
+ return `<div class="sh" onclick="if(event.target==this)cierra()"><div role="dialog" aria-modal="true" aria-label="Tu pedido"><div class="shb shh"><button class="x" aria-label="Cerrar" onclick="cierra()">×</button><h2>Tu pedido</h2>
+ <div class="tkt"><h3>El Pulpito Pirata</h3><div class="sub">Para recoger · pagas al recoger</div>
+ ${S.cart.length?S.cart.map((l,j)=>`<div class="ln"><b>${l.q}× ${esc(lnTx(l))}</b><b>${pr(lnP(l))}</b>${l.ms.length||l.c?`<small>${esc(l.ms.join(", "))}${l.c?(l.ms.length?" · ":"")+"«"+esc(l.c)+"»":""}</small>`:""}${lnOk(l)?"":`<small class="err">Se acaba de agotar. Quítalo o cámbialo.</small>`}<div class="lq"><button aria-label="Uno menos" onclick="cq(${j},-1)">−</button><span class="qn">${l.q}</span><button aria-label="Uno más" onclick="cq(${j},1)">+</button><button onclick="abre(${esc(JSON.stringify(l.n))},${j})">Cambiar</button><button class="rm" onclick="cq(${j},-99)">Quitar</button></div></div>`).join(""):`<p class="msg" style="padding:16px 0">Todavía no agregas nada.</p>`}
+ <div class="tot"><span>Total</span><span>${pr(t)}</span></div><p class="pay">Pagas al recoger, en efectivo o con tarjeta.</p></div>
+ ${o.ok?`<label class="lb" for="nom">¿A nombre de quién?</label><input class="in" id="nom" maxlength="30" autocomplete="given-name" value="${esc(D.nom)}" oninput="D.nom=this.value;svc();upd()">
+ <label class="lb" for="tel">Tu WhatsApp <small>(10 dígitos, por si hay que avisarte algo)</small></label><input class="in" id="tel" inputmode="tel" autocomplete="tel-national" maxlength="14" placeholder="55 1234 5678" value="${esc(D.tel)}" oninput="D.tel=this.value;svc();upd()">
+ <label class="lb" for="hr">¿A qué hora pasas?</label><select class="in" id="hr" onchange="D.hr=this.value">${o.pre?"":`<option value="">Lo antes posible (unos 30 minutos)</option>`}${H.map(m=>`<option value="${hh(m)}" ${D.hr==hh(m)?"selected":""}>${h12(m)}</option>`).join("")}</select>
+ <label class="lb" for="nota">Algo más <small>(opcional)</small></label><input class="in" id="nota" maxlength="140" placeholder="Ej. sin picante para los niños" value="${esc(D.nota)}" oninput="D.nota=this.value">`:`<p class="note">${esc(o.t)}</p>`}
+ ${S.fe?`<p class="err" role="alert">${esc(S.fe)}</p>`:""}
+ </div><div class="ft"><button class="go" id="env" ${can?"":"disabled"} onclick="envia()">${S.send?"Enviando…":"Enviar pedido · "+pr(t)}</button></div></div></div>`}
+function upd(){const b=$("#env");if(!b)return;const o=abierto();b.disabled=!(o.ok&&S.cart.length&&S.cart.every(lnOk)&&clean(D.nom).length>1&&D.tel.replace(/\D/g,"").length==10&&!S.send)}
+function cq(j,d){const l=S.cart[j];if(!l)return;l.q+=d;if(l.q<1)S.cart.splice(j,1);else l.q=Math.min(30,l.q);svc();pinta()}
+async function envia(){const o=abierto(),tel=D.tel.replace(/\D/g,"").slice(-10);if(!o.ok||!DB||S.send)return;
+ try{const u=+localStorage.getItem("pw_t")||0;if(Date.now()-u<60000){S.fe="Espera un minuto antes de mandar otro pedido.";return pinta()}}catch(e){}
+ const doc={at:Date.now(),est:"nuevo",nom:clean(D.nom).slice(0,30),tel,hr:/^\d{1,2}:\d{2}$/.test(D.hr)?D.hr:"",nota:clean(D.nota).slice(0,140),it:S.cart.slice(0,30).map(l=>({n:l.n,vi:l.vi,ms:l.ms.slice(0,12),q:l.q,c:l.c||""})),tot:tot(),v:1};
+ S.send=1;S.fe="";pinta();
+ try{const r=await DB.collection("pedidosweb").add(doc);try{localStorage.setItem("pw_t",String(Date.now()));localStorage.setItem(K,JSON.stringify({id:r.id,at:doc.at,hr:doc.hr,nom:doc.nom,tot:doc.tot}))}catch(e){}
+  S.cart=[];svc();S.sh=null;S.send=0;sigue(r.id)}
+ catch(e){S.send=0;S.fe="No se pudo enviar. Revisa tu internet e inténtalo otra vez, o llámanos al 55 5618 7180.";pinta()}}
+
+/* estado en vivo del pedido */
+function sigue(id){try{UNS&&UNS()}catch(e){}S.ped={id,est:"nuevo"};pinta();UNS=DB.collection("pedidosweb").doc(id).onSnapshot(d=>{if(!d.exists){S.ped={id,est:"x"}}else S.ped={id,...d.data()};pinta()},()=>{})}
+function vistaPed(){const p=S.ped,g=(()=>{try{return JSON.parse(localStorage.getItem(K)||"{}")}catch(e){return{}}})(),hr=p.hr||g.hr||"",wa=S.mn&&S.mn.wa;
+ const nuevo=`<button class="btn l" onclick="nuevo()">Hacer otro pedido</button>`;
+ if(p.est=="ok")return `<div class="wrap"><section class="st" aria-live="polite"><div class="big" aria-hidden="true">✅</div><h2>¡Pedido aceptado!</h2><p>${hr?"Te esperamos a las <b>"+esc(h12(mins(hr)))+"</b>.":"Estará listo en unos <b>30 minutos</b>."}</p><p>A nombre de <b>${esc(p.nom||g.nom||"")}</b> · ${pr(p.tp!=null?p.tp:(p.tot||g.tot||0))} · pagas al recoger.</p><p>Av. Santa Úrsula esq. Santo Tomás 648-L 5</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Avenida%20Santa%20%C3%9Arsula%20%26%20Santo%20Tom%C3%A1s%2C%20Pedregal%20de%20Santa%20%C3%9Arsula%2C%20Coyoac%C3%A1n%2C%20CDMX" target="_blank" rel="noopener">Cómo llegar</a>${nuevo}</section></div>`;
+ if(p.est=="no")return `<div class="wrap"><section class="st" aria-live="polite"><div class="big" aria-hidden="true">😔</div><h2>No pudimos aceptar tu pedido</h2><p>Una disculpa. Llámanos y te decimos qué sí tenemos.</p><a class="btn" href="tel:+52${TEL}">Llamar al 55 5618 7180</a>${nuevo}</section></div>`;
+ if(p.est=="x")return `<div class="wrap"><section class="st"><h2>No encontramos tu pedido</h2><p>Llámanos al 55 5618 7180 para confirmarlo.</p>${nuevo}</section></div>`;
+ return `<div class="wrap"><section class="st" aria-live="polite"><div class="wait" aria-hidden="true"><i></i><i></i><i></i></div><h2>Recibimos tu pedido</h2><p>Estamos revisándolo. En cuanto lo aceptemos lo verás aquí, no cierres esta página.</p><p>${hr?"Para recoger a las <b>"+esc(h12(mins(hr)))+"</b>":"Para recoger lo antes posible"} · ${pr(p.tot||g.tot||0)}</p>${wa?`<a class="wa" href="https://wa.me/52${esc(wa)}?text=${encodeURIComponent("Hola, acabo de hacer un pedido en la página a nombre de "+(p.nom||g.nom||""))}" target="_blank" rel="noopener">💬 Escríbenos por WhatsApp</a>`:""}</section></div>`}
+function nuevo(){try{UNS&&UNS()}catch(e){}UNS=null;S.ped=null;try{localStorage.removeItem(K)}catch(e){}pinta();scrollTo(0,0)}
+
+function pinta(soloApp){const o=S.mn?abierto():null,e=$("#est");
+ if(S.mn){e.className="est"+(o.ok?" on":"");e.lastChild.textContent=o.ok?(o.pre?"Abrimos a las "+h12(o.a):"Abierto · "+o.t):"Cerrado"}
+ const y=scrollY;
+ $("#app").innerHTML=S.ped?vistaPed():S.err?`<p class="msg">${esc(S.err)}</p>`:!S.mn?`<p class="msg">Cargando el menú…</p>`:(!o.ok?`<div class="wrap"><p class="note">${esc(o.t)}${S.mn.wa?` <a class="wa" href="https://wa.me/52${esc(S.mn.wa)}" target="_blank" rel="noopener">💬 WhatsApp</a>`:""}</p></div>`:"")+vistaMenu();
+ const n=nart();if(soloApp)return;
+ $("#ov").innerHTML=(S.sh&&S.sh.k=="it"?shIt():S.sh&&S.sh.k=="cart"?shCart():"")+(!S.ped&&S.mn&&n&&!S.sh?`<div class="bar"><button onclick="S.sh={k:'cart'};S.fe='';pinta()"><span>Ver mi pedido (${n})</span><span>${pr(tot())}</span></button></div>`:"");
+ document.body.style.overflow=S.sh?"hidden":"";if(!S.sh)scrollTo(0,y)}
+
+(function(){try{firebase.initializeApp(window.FIREBASE_CONFIG);DB=firebase.firestore()}catch(e){S.err="No se pudo cargar el menú. Llámanos al 55 5618 7180.";return pinta()}
+ DB.collection("publico").doc("menu").onSnapshot(d=>{if(!d.exists||!Array.isArray((d.data()||{}).it)){S.err="El menú todavía no está disponible. Llámanos al 55 5618 7180.";S.mn=null}else{S.mn=d.data();S.err="";S.cart=S.cart.filter(l=>it(l.n))}pinta(S.sh&&/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||""))},()=>{S.err="No se pudo cargar el menú. Llámanos al 55 5618 7180.";pinta()});
+ let g=null;try{g=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}if(g&&g.id&&Date.now()-(+g.at||0)<8*3600e3)sigue(g.id);else pinta();
+ setInterval(()=>{if(!S.sh&&S.mn)pinta()},60000)})();
+</script>
+</body>
+</html>

@@ -1,5 +1,14 @@
 # Registro de cambios
 
+## v154 — 2026-12-09 (chat de desarrollo)
+- Pedidos por internet para recoger (prueba para vender más por WhatsApp). Página nueva para clientes: `/pedir/` (https://pardaillan4-alt.github.io/Pulpito-pos/pedir/), con el menú del POS (mismos precios, opciones, extras y agotados; sin cerveza ni vino), nombre, WhatsApp de 10 dígitos, hora para recoger (o «lo antes posible») y nota. El cliente paga al recoger y ve en vivo si se aceptó o no. «Orden de» se muestra como «Complementos».
+- El POS publica el menú en `publico/menu` (solo cuando cambia algo y solo después de encenderlo). Los pedidos llegan a `pedidosweb` (`est:"nuevo"`); quien hace caja (permiso de corte) los ve arriba en Mesas («📲 Pedidos por internet», con sonido) y los acepta (pide confirmación; van a cocina como pedido con nombre «📲 Nombre hora», todo PARA LLEVAR, con los precios que calcula el POS) o los rechaza. Botón «💬 WhatsApp» para escribirle al cliente.
+- Más › Ajustes › «📲 Pedidos por internet» (solo administrador): encender o apagar, horario para pedir (de fábrica 10:00 a 18:30), WhatsApp del negocio (opcional) y link para compartir.
+- La página del restaurante (`/sitio/`) tiene el botón «Pide para recoger».
+- Todo lo que escribe el cliente se limpia antes de entrar al POS (el POS pinta los textos sin escapar).
+- Requiere publicar las reglas nuevas de Firestore: `herramientas/reglas-pedidos-web.txt`.
+- Prueba nueva `t17.py`; `t1.py` ahora cuenta 17 pantallas en Más.
+
 ## v153 — 2026-12-08 (chat de reportes y compras)
 - Caldo combinado: descuenta 2 pescaditos el chico y 3 el grande (antes 1 y 2). Jorge lo confirmó; explicaba el faltante de pescadito (17 pz la semana 30 nov–6 dic, 2 pz el 8 dic). Caldo de pescado sigue 3/4.
 - Pacotilla: factor del líquido de la bolsa ×1.176 → ×1.10 (`FIX0` y `config/ajrec.fix`). Desde la compra del 4 dic sobraba ~7-10%: las bolsas nuevas traen menos líquido. Revisar la próxima semana.

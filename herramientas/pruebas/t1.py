@@ -169,7 +169,7 @@ with sync_playwright() as p:
     print('Más:', secs)
     ck(len(secs) == 4, 'Más en 4 secciones')
     nb = pg.evaluate("document.querySelectorAll('.mb').length")
-    ck(nb == 16, f'están las 16 pantallas ({nb})')
+    ck(nb == 17, f'están las 17 pantallas ({nb})')
     pg.locator('.mb', has_text='Existencias').click(); pg.wait_for_timeout(200)
     ck(pg.evaluate("S.sub") == 'exis' and '← Más' in pg.inner_text('.mh'), 'abre la pantalla con «← Más» arriba')
     pg.locator('.mh .chip').click(); pg.wait_for_timeout(100)

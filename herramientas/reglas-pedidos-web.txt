@@ -1,0 +1,20 @@
+// v154: pedidos por internet (página /pedir/). Pegar en Firebase › Firestore › Reglas,
+// dentro de  match /databases/{database}/documents { ... }  (por ejemplo, abajo de la regla de config/ajrec).
+// Cualquiera (sin cuenta) puede LEER el menú público y CREAR un pedido nuevo con datos limitados,
+// y ver SOLO su propio pedido si conoce su número. No puede listar pedidos ni cambiar nada más.
+    match /publico/{doc} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.email != 'guadalupepulpito@gmail.com';
+    }
+    match /pedidosweb/{id} {
+      allow get: if true;
+      allow list, update: if request.auth != null && request.auth.token.email != 'guadalupepulpito@gmail.com';
+      allow create: if request.resource.data.keys().hasOnly(['at','est','nom','tel','hr','nota','it','tot','v'])
+        && request.resource.data.est == 'nuevo'
+        && request.resource.data.nom is string && request.resource.data.nom.size() > 1 && request.resource.data.nom.size() <= 30
+        && request.resource.data.tel is string && request.resource.data.tel.size() == 10
+        && request.resource.data.hr is string && request.resource.data.hr.size() <= 5
+        && request.resource.data.nota is string && request.resource.data.nota.size() <= 140
+        && request.resource.data.it is list && request.resource.data.it.size() > 0 && request.resource.data.it.size() <= 30
+        && request.resource.data.tot is number && request.resource.data.tot >= 0 && request.resource.data.tot <= 20000;
+    }
