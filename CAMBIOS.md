@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## v159 — 2026-12-11 (chat de reportes y compras)
+- Empaque por charola también para empanadas y tostadas (2 por charola, Jorge). Solo quesadillas (4), pescaditos sueltos, empanadas y tostadas (2) se juntan; platillos y caldos siguen con un empaque por platillo.
+- Costo de servicio: la tostada para llevar ahora descuenta su charola #066 (no tenía regla). `SERVV` 3 → 4 (no había `config/servicio` en la nube, así que nadie pierde cambios).
+
 ## v158 — 2026-12-11 (chat de reportes y compras)
 - Empaque para llevar por CHAROLA, no por pieza (Jorge): hasta 4 quesadillas y 2 pescaditos sueltos van en un mismo desechable (`EMPCAP0`, se puede cambiar con `config/empaque.cap`). `empParts` separa lo que se agrupa; `empSum` cuenta charolas = ⌈piezas ÷ cupo⌉ y redondea cada grupo hacia arriba al peso.
 - El cargo se calcula con TODO lo para llevar de la cuenta (lo enviado antes y lo de ahora) y solo se cobra la diferencia contra los renglones de empaque que ya tiene: si mandan 2 quesadillas y luego 2 más, no se cobra otra charola.
