@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## v156 — 2026-12-11 (chat de reportes y compras)
+- Empaque también en pedidos por internet: `publico/menu` publica `emp:{ped}` y cada tamaño trae `e` (empaque por pieza, sin modificadores: `empBase`). La página `pedir/` muestra el renglón «🥡 Empaque para llevar» y lo suma al total que manda. Al aceptar, el POS cobra exactamente eso (`empLin` en modo internet usa `empBase`) y la tarjeta del pedido muestra el empaque; `tp` ya lo incluye.
+
 ## v155 — 2026-12-11 (chat de reportes y compras)
 - Cargo de empaque para llevar (Jorge): al enviar platillos para llevar se agrega a la cuenta un renglón «Empaque para llevar» (`lineas` con `emp:1`, `epl`, `eped`, `c:"Empaque"`, `bar`, no va a cocina). Por platillo = costo de los desechables de sus reglas «Por platillo para llevar» del Costo de servicio; más una vez por cuenta los de «Por pedido para llevar». Solo insumos de categoría Desechables (galletas, limón, salsitas no). Siempre redondeado hacia arriba al peso.
 - Los costos se congelan en `config/empaque` {on, ped, cu, at} y se actualizan solos cada 30 días con el costo del inventario (o con «↻ Actualizar precios ahora»). Caja «🥡 Cargo de empaque para llevar» en Preparaciones (junto a Costo de servicio) con la tabla de cuánto se cobra y botones de admin para apagarlo o quitar el cargo por pedido.
