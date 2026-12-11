@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## v158 — 2026-12-11 (chat de reportes y compras)
+- Empaque para llevar por CHAROLA, no por pieza (Jorge): hasta 4 quesadillas y 2 pescaditos sueltos van en un mismo desechable (`EMPCAP0`, se puede cambiar con `config/empaque.cap`). `empParts` separa lo que se agrupa; `empSum` cuenta charolas = ⌈piezas ÷ cupo⌉ y redondea cada grupo hacia arriba al peso.
+- El cargo se calcula con TODO lo para llevar de la cuenta (lo enviado antes y lo de ahora) y solo se cobra la diferencia contra los renglones de empaque que ya tiene: si mandan 2 quesadillas y luego 2 más, no se cobra otra charola.
+- Página `pedir/`: cada tamaño publica `g:[{k,c,u}]` y la página agrupa igual que el POS (mismo total).
+
 ## v157 — 2026-12-11 (chat de reportes y compras)
 - Página de pedidos (`pedir/`): ya no parpadea al elegir tamaño, extras o cantidad. Con la hoja abierta solo se repinta la hoja (no el menú de fondo), la animación de entrada solo corre al abrirla (clase `an`) y se conserva dónde ibas en la lista de extras.
 

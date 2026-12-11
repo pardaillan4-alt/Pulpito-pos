@@ -162,7 +162,7 @@ const modP=(x,vi,m)=>{const e=x.mx&&x.mx[m.l];return m.p+(Array.isArray(e)&&e[vi
 const lnP=l=>{const x=it(l.n);if(!x||!x.v[l.vi])return 0;return (x.v[l.vi].p+(x.m||[]).filter(m=>l.ms.includes(m.l)).reduce((a,m)=>a+modP(x,l.vi,m),0))*l.q};
 const lnOk=l=>{const x=it(l.n);return !!(x&&vok(x,l.vi)&&!(x.m||[]).some(m=>m.a&&l.ms.includes(m.l)))};
 const lnTx=l=>{const x=it(l.n),v=x&&x.v[l.vi];return (x?x.n:l.n)+(v&&v.l?" "+v.l:"")};
-const lnE=l=>{const x=it(l.n),v=x&&x.v[l.vi];return v&&+v.e>0?+v.e*l.q:0},empT=()=>S.cart.length&&S.mn&&S.mn.emp?S.cart.reduce((a,l)=>a+lnE(l),0)+(+S.mn.emp.ped||0):0,sub=()=>S.cart.reduce((a,l)=>a+lnP(l),0),tot=()=>sub()+empT(),nart=()=>S.cart.reduce((a,l)=>a+l.q,0);
+const empT=()=>{if(!S.cart.length||!S.mn||!S.mn.emp)return 0;let t=+S.mn.emp.ped||0;const G={};S.cart.forEach(l=>{const x=it(l.n),v=x&&x.v[l.vi];if(!v)return;if(+v.e>0)t+=+v.e*l.q;(Array.isArray(v.g)?v.g:[]).forEach(g=>{const o=G[g.k]||(G[g.k]={c:+g.c||1,u:+g.u||0,n:0});o.n+=l.q})});Object.values(G).forEach(o=>{const v=Math.ceil(Math.ceil(o.n/o.c)*o.u-1e-6);if(v>0)t+=v});return t},/* igual que empSum del POS: lo que cabe junto en un desechable se cobra una vez */sub=()=>S.cart.reduce((a,l)=>a+lnP(l),0),tot=()=>sub()+empT(),nart=()=>S.cart.reduce((a,l)=>a+l.q,0);
 
 function vistaMenu(){const mn=S.mn,cats=(mn.cat||[]).filter(c=>mn.it.some(x=>x.c==c));if(!S.cat)S.cat=cats[0]||"";
  const cnt=n=>S.cart.filter(l=>l.n==n).reduce((a,l)=>a+l.q,0);
