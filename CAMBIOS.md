@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## v160 — 2026-12-11 (chat de desarrollo)
+- Cocina al día. Jorge vio que a veces un pedido enviado no aparece de inmediato en Cocina. La pantalla se redibuja sola al llegar algo; el retraso viene de la conexión: la tablet puede quedarse con la conexión a Firebase «dormida» (después de apagar la pantalla o un corte de WiFi) o el celular del mesero todavía no sube la comanda.
+- Botón «🔄 Actualizar» en Cocina: corta y vuelve a abrir la conexión con Firebase (reanuda desde donde iba, casi no gasta lecturas) y avisa «✓ Cocina al día» o, si en 11 s no responde la nube, que se revise el WiFi. Si el aparato está sin conexión, el botón dice «🔴 Sin conexión · Actualizar».
+- Reconexión sola (`resinc`): al volver a la app después de 15 s, al regresar el internet y, en Cocina, si en 4 minutos no llegó nada del servidor (`KSRV`, `kVigila`).
+- Mesero: si la comanda no sale de su celular en 10 s, aviso rojo «La comanda todavía no sale de este celular: cocina aún no la ve» (`envVigila`).
+- Prueba nueva `t18.py`.
+
 ## v159 — 2026-12-11 (chat de reportes y compras)
 - Empaque por charola también para empanadas y tostadas (2 por charola, Jorge). Solo quesadillas (4), pescaditos sueltos, empanadas y tostadas (2) se juntan; platillos y caldos siguen con un empaque por platillo.
 - Costo de servicio: la tostada para llevar ahora descuenta su charola #066 (no tenía regla). `SERVV` 3 → 4 (no había `config/servicio` en la nube, así que nadie pierde cambios).

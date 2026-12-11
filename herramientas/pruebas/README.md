@@ -12,6 +12,7 @@ Prueban el POS en un celular simulado (Chromium con Playwright), sin tocar la ba
 - `t8.py`: v131: imprimir o no la comanda al enviar (imprimir todo, solo bebidas, no imprimir) y quién puede cambiarlo.
 - `t9.py`: v132 (prueba): aviso «Listo» con la pantalla apagada por ntfy (configurar, mandar prueba, aviso al marcar listo, Deshacer, quitar).
 - `t17.py`: v154: pedidos por internet (el POS publica el menú, la página `/pedir/` arma y manda el pedido, el POS lo acepta o rechaza; limpieza de lo que escribe el cliente).
+- `t18.py`: v160: Cocina al día (botón «🔄 Actualizar», reconexión sola al volver a la app, al regresar el internet y cada 4 min sin datos; aviso al mesero si su comanda no sale del celular).
 
 Cómo correrlas (Python 3 con Playwright y Chromium; `t6.py` usa openpyxl):
 
