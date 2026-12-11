@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## v157 — 2026-12-11 (chat de reportes y compras)
+- Página de pedidos (`pedir/`): ya no parpadea al elegir tamaño, extras o cantidad. Con la hoja abierta solo se repinta la hoja (no el menú de fondo), la animación de entrada solo corre al abrirla (clase `an`) y se conserva dónde ibas en la lista de extras.
+
 ## v156 — 2026-12-11 (chat de reportes y compras)
 - Empaque también en pedidos por internet: `publico/menu` publica `emp:{ped}` y cada tamaño trae `e` (empaque por pieza, sin modificadores: `empBase`). La página `pedir/` muestra el renglón «🥡 Empaque para llevar» y lo suma al total que manda. Al aceptar, el POS cobra exactamente eso (`empLin` en modo internet usa `empBase`) y la tarjeta del pedido muestra el empaque; `tp` ya lo incluye.
 

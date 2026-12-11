@@ -66,8 +66,9 @@ h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.1;margin:0}
 
 /* hojas */
 .sh{position:fixed;inset:0;z-index:30;background:rgba(6,26,43,.55);display:flex;align-items:flex-end;justify-content:center}
-.sh>div{background:var(--paper);width:100%;max-width:640px;max-height:92vh;max-height:92dvh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;animation:up .22s ease-out}
-@media (prefers-reduced-motion:reduce){.sh>div{animation:none}}
+.sh>div{background:var(--paper);width:100%;max-width:640px;max-height:92vh;max-height:92dvh;border-radius:22px 22px 0 0;display:flex;flex-direction:column}
+.sh.an>div{animation:up .22s ease-out}
+@media (prefers-reduced-motion:reduce){.sh.an>div{animation:none}}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
 .shb{overflow-y:auto;padding:20px 20px 8px}
 .shb h2{font-size:25px;font-weight:800;padding-right:44px}
@@ -215,12 +216,15 @@ function vistaPed(){const p=S.ped,g=(()=>{try{return JSON.parse(localStorage.get
  return `<div class="wrap"><section class="st" aria-live="polite"><div class="wait" aria-hidden="true"><i></i><i></i><i></i></div><h2>Recibimos tu pedido</h2><p>Estamos revisándolo. En cuanto lo aceptemos lo verás aquí, no cierres esta página.</p><p>${hr?"Para recoger a las <b>"+esc(h12(mins(hr)))+"</b>":"Para recoger lo antes posible"} · ${pr(p.tot||g.tot||0)}</p>${wa?`<a class="wa" href="https://wa.me/52${esc(wa)}?text=${encodeURIComponent("Hola, acabo de hacer un pedido en la página a nombre de "+(p.nom||g.nom||""))}" target="_blank" rel="noopener">💬 Escríbenos por WhatsApp</a>`:""}</section></div>`}
 function nuevo(){try{UNS&&UNS()}catch(e){}UNS=null;S.ped=null;try{localStorage.removeItem(K)}catch(e){}pinta();scrollTo(0,0)}
 
-function pinta(soloApp){const o=S.mn?abierto():null,e=$("#est");
+let SHK="";
+function pinta(soloApp){const o=S.mn?abierto():null,e=$("#est"),shk=S.sh?S.sh.k+"|"+(S.sh.n||"")+"|"+(S.sh.j==null?"":S.sh.j):"",mismo=!!shk&&shk==SHK;/* mismo = solo cambió algo dentro de la hoja abierta: no se repinta el fondo ni se repite la animación (parpadeaba) */
  if(S.mn){e.className="est"+(o.ok?" on":"");e.lastChild.textContent=o.ok?(o.pre?"Abrimos a las "+h12(o.a):"Abierto · "+o.t):"Cerrado"}
  const y=scrollY;
- $("#app").innerHTML=S.ped?vistaPed():S.err?`<p class="msg">${esc(S.err)}</p>`:!S.mn?`<p class="msg">Cargando el menú…</p>`:(!o.ok?`<div class="wrap"><p class="note">${esc(o.t)}${S.mn.wa?` <a class="wa" href="https://wa.me/52${esc(S.mn.wa)}" target="_blank" rel="noopener">💬 WhatsApp</a>`:""}</p></div>`:"")+vistaMenu();
+ if(!mismo||soloApp)$("#app").innerHTML=S.ped?vistaPed():S.err?`<p class="msg">${esc(S.err)}</p>`:!S.mn?`<p class="msg">Cargando el menú…</p>`:(!o.ok?`<div class="wrap"><p class="note">${esc(o.t)}${S.mn.wa?` <a class="wa" href="https://wa.me/52${esc(S.mn.wa)}" target="_blank" rel="noopener">💬 WhatsApp</a>`:""}</p></div>`:"")+vistaMenu();
  const n=nart();if(soloApp)return;
+ const sb=mismo&&$("#ov .shb"),st=sb?sb.scrollTop:0;
  $("#ov").innerHTML=(S.sh&&S.sh.k=="it"?shIt():S.sh&&S.sh.k=="cart"?shCart():"")+(!S.ped&&S.mn&&n&&!S.sh?`<div class="bar"><button onclick="S.sh={k:'cart'};S.fe='';pinta()"><span>Ver mi pedido (${n})</span><span>${pr(tot())}</span></button></div>`:"");
+ const sh=$("#ov .sh");if(sh&&!mismo)sh.classList.add("an");if(mismo){const b=$("#ov .shb");if(b)b.scrollTop=st}SHK=shk;
  document.body.style.overflow=S.sh?"hidden":"";if(!S.sh)scrollTo(0,y)}
 
 (function(){try{firebase.initializeApp(window.FIREBASE_CONFIG);DB=firebase.firestore()}catch(e){S.err="No se pudo cargar el menú. Llámanos al 55 5618 7180.";return pinta()}
