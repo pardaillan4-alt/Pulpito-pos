@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## v155 — 2026-12-11 (chat de reportes y compras)
+- Cargo de empaque para llevar (Jorge): al enviar platillos para llevar se agrega a la cuenta un renglón «Empaque para llevar» (`lineas` con `emp:1`, `epl`, `eped`, `c:"Empaque"`, `bar`, no va a cocina). Por platillo = costo de los desechables de sus reglas «Por platillo para llevar» del Costo de servicio; más una vez por cuenta los de «Por pedido para llevar». Solo insumos de categoría Desechables (galletas, limón, salsitas no). Siempre redondeado hacia arriba al peso.
+- Los costos se congelan en `config/empaque` {on, ped, cu, at} y se actualizan solos cada 30 días con el costo del inventario (o con «↻ Actualizar precios ahora»). Caja «🥡 Cargo de empaque para llevar» en Preparaciones (junto a Costo de servicio) con la tabla de cuánto se cobra y botones de admin para apagarlo o quitar el cargo por pedido.
+- No se cobra en cortesías ni en pedidos por internet (el cliente ya vio su total). Si no se quiere cobrar en un pedido, se anula el renglón.
+
 ## v154 — 2026-12-09 (chat de desarrollo)
 - Pedidos por internet para recoger (prueba para vender más por WhatsApp). Página nueva para clientes: `/pedir/` (https://pardaillan4-alt.github.io/Pulpito-pos/pedir/), con el menú del POS (mismos precios, opciones, extras y agotados; sin cerveza ni vino), nombre, WhatsApp de 10 dígitos, hora para recoger (o «lo antes posible») y nota. El cliente paga al recoger y ve en vivo si se aceptó o no. «Orden de» se muestra como «Complementos».
 - El POS publica el menú en `publico/menu` (solo cuando cambia algo y solo después de encenderlo). Los pedidos llegan a `pedidosweb` (`est:"nuevo"`); quien hace caja (permiso de corte) los ve arriba en Mesas («📲 Pedidos por internet», con sonido) y los acepta (pide confirmación; van a cocina como pedido con nombre «📲 Nombre hora», todo PARA LLEVAR, con los precios que calcula el POS) o los rechaza. Botón «💬 WhatsApp» para escribirle al cliente.
