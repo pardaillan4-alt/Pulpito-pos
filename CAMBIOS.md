@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## v161 — 2026-12-12 (chat de reportes y compras)
+- Página del restaurante (`sitio/`): más accesos a la página de pedidos. Barra de arriba: botón dorado «Pedir para recoger» (Llamar queda como enlace normal); al final del menú, recuadro «¿Se te antojó algo?» con botón; en Visítanos, «Pide y pasa a recoger»; en celular, botón flotante «Pedir» (coral) y uno redondo para llamar a la izquierda.
+
 ## v160 — 2026-12-11 (chat de desarrollo)
 - Cocina al día. Jorge vio que a veces un pedido enviado no aparece de inmediato en Cocina. La pantalla se redibuja sola al llegar algo; el retraso viene de la conexión: la tablet puede quedarse con la conexión a Firebase «dormida» (después de apagar la pantalla o un corte de WiFi) o el celular del mesero todavía no sube la comanda.
 - Botón «🔄 Actualizar» en Cocina: corta y vuelve a abrir la conexión con Firebase (reanuda desde donde iba, casi no gasta lecturas) y avisa «✓ Cocina al día» o, si en 11 s no responde la nube, que se revise el WiFi. Si el aparato está sin conexión, el botón dice «🔴 Sin conexión · Actualizar».
