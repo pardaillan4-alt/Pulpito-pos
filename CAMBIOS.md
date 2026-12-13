@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## v163 — 2026-12-12 (chat de reportes y compras)
+- La página oficial del restaurante es el repo **Pulpito-web** (https://pardaillan4-alt.github.io/Pulpito-web/), no `sitio/` de este repo. Se le pasaron ahí los botones para pedir (enlazan a `…/Pulpito-pos/pedir/`), y «Conoce el restaurante» de `pedir/` ahora apunta a Pulpito-web.
+
 ## v162 — 2026-12-12 (chat de desarrollo)
 - Reportes: la lista de más vendidos ya no se corta en 20. Ahora es «Platillos vendidos · N (de más a menos $)» con todos los platillos vendidos en el periodo, numerados (pedido de Jorge). Aplica al reporte rápido de Mes/Año (`resV`) y a «📊 Ver detalle completo» (`rep`).
 
