@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## v164 — 2026-12-13 (chat de desarrollo, urgente)
+- Jorge mandó foto: «1 cambio no se guardó en la nube (movimiento de caja) · error FIRESTORE (10.12.2) INTERNAL ASSERTION FAILED» y el celular mostraba «Primer uso · Crea el administrador». Causa probable: v160 apagaba y prendía la conexión de Firebase (`disableNetwork`/`enableNetwork`) para «actualizar»; en Firestore 10.12 con persistencia eso puede dejar a Firebase trabado dentro del celular (error interno conocido). Trabado, el celular deja de leer y guardar, y la lista de usuarios quedó vacía.
+- Ya no se usa `disableNetwork`/`enableNetwork` en ningún lado. «🔄 Actualizar» de Cocina ahora reinicia la app (recarga). Se quitaron las reconexiones automáticas de v160 (Firebase ya reconecta solo).
+- Si Firebase se traba (`fsDead`: «INTERNAL ASSERTION», «AsyncQueue is already failed», errores de IndexedDB), la app avisa y se reinicia sola una vez; si se repite en menos de 3 min, la franja roja ofrece «🛠 Reparar este celular» (`fsRepara`: `terminate` + `clearPersistence` + recargar, con confirmación). Lo que no se guardó sigue en la lista de «Reintentar».
+- Usuarios: una lista vacía que viene del caché ya no borra los usuarios conocidos. «Primer uso» ya no sale en un celular que ya tenía usuarios (`USK`); en su lugar «No se pudieron cargar los usuarios» con «Reiniciar la app» (y «Reparar» si Firebase se trabó).
+- `t18.py` reescrita para esto.
+
 ## v163 — 2026-12-12 (chat de reportes y compras)
 - La página oficial del restaurante es el repo **Pulpito-web** (https://pardaillan4-alt.github.io/Pulpito-web/), no `sitio/` de este repo. Se le pasaron ahí los botones para pedir (enlazan a `…/Pulpito-pos/pedir/`), y «Conoce el restaurante» de `pedir/` ahora apunta a Pulpito-web.
 
