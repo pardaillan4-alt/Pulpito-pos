@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## v162 — 2026-12-12 (chat de desarrollo)
+- Reportes: la lista de más vendidos ya no se corta en 20. Ahora es «Platillos vendidos · N (de más a menos $)» con todos los platillos vendidos en el periodo, numerados (pedido de Jorge). Aplica al reporte rápido de Mes/Año (`resV`) y a «📊 Ver detalle completo» (`rep`).
+
 ## v161 — 2026-12-12 (chat de reportes y compras)
 - Página del restaurante (`sitio/`): más accesos a la página de pedidos. Barra de arriba: botón dorado «Pedir para recoger» (Llamar queda como enlace normal); al final del menú, recuadro «¿Se te antojó algo?» con botón; en Visítanos, «Pide y pasa a recoger»; en celular, botón flotante «Pedir» (coral) y uno redondo para llamar a la izquierda.
 
