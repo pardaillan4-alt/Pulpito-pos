@@ -9,7 +9,7 @@ Con eso propone el factor de ajuste por insumo (config/ajrec), moviéndolo
 solo la mitad del camino hacia el dato real cada vez.
 
 Uso:
-  PULPITO_CORREO=... PULPITO_CLAVE=... python3 calibra_recetas.py [--aplicar] [--dias 21]
+  PULPITO_CORREO=... PULPITO_CLAVE=... python3 calibra_recetas.py [--aplicar] [--dias 21] [--revisar]
 
 Sin --aplicar solo imprime el resultado en JSON (no escribe nada).
 Con --aplicar escribe config/ajrec (requiere que la regla de Firestore
@@ -24,11 +24,11 @@ PROJ = "pulpito-pos"
 BASE = f"https://firestore.googleapis.com/v1/projects/{PROJ}/databases/(default)/documents"
 HTML = pathlib.Path(__file__).resolve().parent.parent / "index.html"
 PASO = 0.5           # fracción del camino hacia el dato real que se mueve cada vez
-MIN_F, MAX_F = 0.5, 1.0   # nunca se sube arriba de 1: usar más de lo que dice la receta se reporta como faltante, no se ajusta
+MIN_F, MAX_F = 0.4, 1.0   # nunca se sube arriba de 1: usar más de lo que dice la receta se reporta como faltante, no se ajusta
 TOL = 0.08           # diferencias menores a 8% no se ajustan
 UNID = ("kg", "l", "lt", "litro", "litros")   # solo insumos que se pesan/miden: en piezas u órdenes la diferencia es merma o captura, no receta
 MIN_TEO = 1.0        # consumo mínimo según recetas en el periodo para ajustar
-RANGO_OK = (0.4, 2.5)  # fuera de esto se marca para revisar, no se ajusta
+RANGO_OK = (0.35, 2.5)  # fuera de esto se marca para revisar, no se ajusta
 AJ0_AT = 1795543200000  # 24/11/2026 12:00 (CDMX): valores iniciales de AJ0 en index.html
 CONTEO_POR = ("muvus6h50t48",)  # solo conteos completos de Jorge (los de Panzón para su lista no incluyen vitrina ni producción)
 
@@ -118,7 +118,10 @@ def main():
     dias = int(sys.argv[sys.argv.index("--dias") + 1]) if "--dias" in sys.argv else 21
     tok = login(); ahora = time.time() * 1000; a0 = ahora - dias * 864e5
     cn = sorted(rango(tok, "conteos", a0, ahora + 1), key=lambda c: c["at"])
-    # para cada insumo, sus dos conteos más recientes dentro del periodo
+    # para cada insumo, TODOS sus conteos dentro del periodo (por defecto 21 días): se compara del primero al último,
+    # así el ajuste usa 2-3 semanas juntas y no brinca con una sola semana (14 dic: la raspa salió +45% y −49% en semanas seguidas
+    # por cuándo se prepara la tanda, y sumadas cuadraban). Las recetas se calculan con los factores de HOY, así que
+    # real ÷ recetas dice cuánto hay que mover el factor actual.
     pares = {}
     for c in cn:
         if c.get("por") not in CONTEO_POR:
@@ -127,8 +130,9 @@ def main():
             pares.setdefault(r["n"], []).append((c["at"], r))
     cfg = todo(tok, "config")
     ult = next((int(c["d"].get("at") or 0) for c in cfg if c["id"] == "ajrec"), 0) or AJ0_AT
-    # solo pares cuyo conteo final es posterior a la última calibración (información nueva)
-    pares = {n: v[-2:] for n, v in pares.items() if len(v) >= 2 and v[-1][0] > ult}
+    if "--revisar" in sys.argv: ult = 0  # solo para revisar a mano: ignora la fecha de la última calibración
+    # solo insumos con un conteo posterior a la última calibración (hay información nueva); periodo = primer y último conteo
+    pares = {n: [v[0], v[-1]] for n, v in pares.items() if len(v) >= 2 and v[-1][0] > ult and v[-1][0] - v[0][0] > 864e5 * 5}
     if not pares:
         print(json.dumps({"ok": True, "mensaje": "No hay insumos con dos conteos en el periodo", "ajustes": []}, ensure_ascii=False)); return
     ini = min(v[0][0] for v in pares.values()); fin = max(v[1][0] for v in pares.values())

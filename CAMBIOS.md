@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## Herramienta de calibración — 2026-12-14 (chat de reportes y compras)
+- `herramientas/calibra_recetas.py` ahora compara del PRIMER al ÚLTIMO conteo de Jorge dentro de `--dias` (21 por defecto, mínimo 5 días), no solo los dos últimos: usa 2-3 semanas juntas y deja de brincar (la raspa salió +45% y −49% en semanas seguidas y sumadas cuadraban; el lunes la había bajado a ×0.755 con una sola semana). Nueva opción `--revisar` (ignora la fecha de la última calibración, solo para revisar a mano).
+- `MIN_F` 0.5 → 0.4 y `RANGO_OK` 0.35–2.5 (la pulpa de jaiba se usa ~39% de lo que piden las recetas dos semanas seguidas).
+- A mano en `config/ajrec.f`: Raspa ×1 (2 semanas: 0.99) y Pulpa de jaiba ×0.45 (Jorge confirma que quesadilla, tostada, consomé de jaiba y caldo combinado solo llevan pulpa).
+
 ## v164 — 2026-12-13 (chat de desarrollo, urgente)
 - Jorge mandó foto: «1 cambio no se guardó en la nube (movimiento de caja) · error FIRESTORE (10.12.2) INTERNAL ASSERTION FAILED» y el celular mostraba «Primer uso · Crea el administrador». Causa probable: v160 apagaba y prendía la conexión de Firebase (`disableNetwork`/`enableNetwork`) para «actualizar»; en Firestore 10.12 con persistencia eso puede dejar a Firebase trabado dentro del celular (error interno conocido). Trabado, el celular deja de leer y guardar, y la lista de usuarios quedó vacía.
 - Ya no se usa `disableNetwork`/`enableNetwork` en ningún lado. «🔄 Actualizar» de Cocina ahora reinicia la app (recarga). Se quitaron las reconexiones automáticas de v160 (Firebase ya reconecta solo).
