@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## v165 — 2026-12-14 (chat de reportes y compras)
+- Cóctel campechano: lo que toca de pulpo se reparte mitad pulpo y mitad calamar rojo (Jorge: el pulpo siempre va mezclado 1:1 con calamar rojo). `subM` envuelve a `subM0`. Antes la opción «Pulpo» descontaba solo pulpo: en 2 semanas 2.1 kg de pulpo de más y 0 de calamar; por eso el pulpo tenía factor ×0.73 y el calamar rojo salía con faltante.
+- Con el cambio, recetas 30 nov–13 dic: pulpo 5.11 y calamar rojo 5.11 kg; real 5.52 y 5.54 (+8% los dos). Factor de pulpo → 1 (`config/ajrec.f` y `AJ0`).
+
 ## Herramienta de calibración — 2026-12-14 (chat de reportes y compras)
 - `herramientas/calibra_recetas.py` ahora compara del PRIMER al ÚLTIMO conteo de Jorge dentro de `--dias` (21 por defecto, mínimo 5 días), no solo los dos últimos: usa 2-3 semanas juntas y deja de brincar (la raspa salió +45% y −49% en semanas seguidas y sumadas cuadraban; el lunes la había bajado a ×0.755 con una sola semana). Nueva opción `--revisar` (ignora la fecha de la última calibración, solo para revisar a mano).
 - `MIN_F` 0.5 → 0.4 y `RANGO_OK` 0.35–2.5 (la pulpa de jaiba se usa ~39% de lo que piden las recetas dos semanas seguidas).
