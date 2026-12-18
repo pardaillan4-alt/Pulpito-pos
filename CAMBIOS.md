@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## Ajuste en `config/ajrec.fix` — 2026-12-18 (chat de reportes y compras)
+- Aguas (tandas en `config/prepc`, que Claude no puede escribir): San Pedro Tamarindo ×2.5 (½ → 1¼ pieza por tanda; compras 3.7 pz cada 2 semanas vs recetas 1.4) y Canelón ×0.6 (50 → 30 g por tanda de horchata). Jamaica, piña, arroz, leche evaporada y azúcar quedan igual hasta tener conteos (compras 15-27% arriba de recetas, dentro de lo que mueve el inventario).
+
 ## v168 — 2026-12-18 (chat de reportes y compras)
 - Costo de servicio «Por día» (por calendario): además del aceite, jabón en polvo 0.65 kg, desodorante de baño 0.3 pz, papel higiénico 0.3 paquete y Sanitas 0.07 caja (estimado con las compras de nov-dic; afinar con conteos). `SERVV` 5 → 6.
 
