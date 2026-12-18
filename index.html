@@ -1331,7 +1331,7 @@ const SERV0=[{w:"mesa",n:"galletas",q:.016},{w:"mesa",n:"Limón",q:.09},{w:"mesa
  {w:"pl",c:"Caldos",n:"Plastica Cuchara med",q:.04},{w:"pl",c:"Caldos",v:"Grande",n:"Vaso 32 oz",q:.04},{w:"pl",c:"Caldos",v:"-Grande",n:"Vaso unicel 16 oz",q:.04},{w:"pl",c:"Caldos",n:"Tapa 32 oz",q:.02},
  {w:"pl",i:"Quesadilla",n:"Charola #066",q:.01},{w:"pl",i:"Empanada",n:"Charola #066",q:.01},{w:"pl",i:"Tostada",n:"Charola #066",q:.01},
  {w:"pl",i:"Pescadito, Orden de dos pescaditos, Orden de tres pescaditos",v:"Con todo",n:"Charola #855",q:.02},{w:"pl",i:"Pescadito, Orden de dos pescaditos, Orden de tres pescaditos",v:"-Con todo",n:"Charola #835",q:.02},
- {w:"dia",n:"Aceite",q:3}],SERVV=4;/* v4: charola de la tostada para llevar (11 dic) */
+ {w:"dia",n:"Aceite",q:4}],SERVV=5;/* v4: charola de la tostada para llevar (11 dic). v5: aceite 3 → 4 L por día (18 dic, conteos de Jorge: 4 dic 40 L + 60 L comprados − 18 dic 40 L = 60 L en 14 días; el sistema solo descontó 43.5) */
 let SERV=JSON.parse(JSON.stringify(SERV0));try{const v=JSON.parse(localStorage.getItem("servicio")||"null");if(Array.isArray(v)&&+localStorage.getItem("serviciov")>=SERVV)SERV=v}catch(e){}
 const SVW={mesa:["🍽 Por mesa en el local","una vez por mesa, al cobrarla (lo que se pone en la mesa)"],llevar:["🥡 Por pedido para llevar","una vez por cobro que lleve algo para llevar"],pl:["🥡 Por platillo para llevar","por cada platillo marcado para llevar (o de Para llevar 1-3)"],dia:["🛢 Por día","una vez al día, al cerrar el primer corte del día"]},SVC=["Cócteles","Platillos","Caldos","Entradas","Bebidas","Postres"];
 const svLl=l=>!!(l&&(l.ll||/PARA LLEVAR/.test(l.txt||"")||String(l.mesa||"")[0]=="L"));

@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## v166 — 2026-12-18 (chat de reportes y compras)
+- Costo de servicio: aceite «por día» de 3 a 4 L (`SERVV` 4 → 5). Conteos de Jorge: 4 dic 40 L, compras 60 L, 18 dic 40 L → se usaron 60 L en 14 días (4.3 L/día); el sistema descontó 43.5 L (3 L por corte + ~4.5 L de recetas) y marcaba 56.5 L. Solo se descuenta en los días con corte de caja.
+
 ## v165 — 2026-12-14 (chat de reportes y compras)
 - Cóctel campechano: lo que toca de pulpo se reparte mitad pulpo y mitad calamar rojo (Jorge: el pulpo siempre va mezclado 1:1 con calamar rojo). `subM` envuelve a `subM0`. Antes la opción «Pulpo» descontaba solo pulpo: en 2 semanas 2.1 kg de pulpo de más y 0 de calamar; por eso el pulpo tenía factor ×0.73 y el calamar rojo salía con faltante.
 - Con el cambio, recetas 30 nov–13 dic: pulpo 5.11 y calamar rojo 5.11 kg; real 5.52 y 5.54 (+8% los dos). Factor de pulpo → 1 (`config/ajrec.f` y `AJ0`).
