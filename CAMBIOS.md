@@ -1,6 +1,9 @@
 # Registro de cambios
 
 ## Ajuste en `config/ajrec.f` — 2026-12-18 (chat de reportes y compras)
+- Plátano macho ×0.72: conteo 30 nov 2 kg + compras 14.4 kg − 3.5 kg contados el 18 dic = 12.9 kg usados; las recetas descontaron 18.1 kg (el POS marcaba −1.7 kg).
+
+## Ajuste en `config/ajrec.f` — 2026-12-18 (chat de reportes y compras)
 - Zanahoria ×0.55: conteo 4 dic 2 kg + compras 8 kg − 3.2 kg contados el 18 dic = 6.8 kg usados; las recetas descontaron 13 kg (el POS marcaba −3 kg).
 
 ## v169 — 2026-12-18 (chat de reportes y compras)
