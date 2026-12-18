@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## v168 — 2026-12-18 (chat de reportes y compras)
+- Costo de servicio «Por día» (por calendario): además del aceite, jabón en polvo 0.65 kg, desodorante de baño 0.3 pz, papel higiénico 0.3 paquete y Sanitas 0.07 caja (estimado con las compras de nov-dic; afinar con conteos). `SERVV` 5 → 6.
+
 ## v167 — 2026-12-18 (chat de reportes y compras)
 - Lo «Por día» del Costo de servicio (aceite, 4 L) se descuenta del inventario por CALENDARIO, no al hacer el corte (Jorge). `svCal()`: el primer equipo que abre el POS cada día descuenta los días que pasaron desde `config/servdia.d` (máx. 7), con transacción para no duplicar. Corre al cargar insumos y en el reloj. `svDia` en el corte ya no descuenta: solo guarda el costo del día (`res.svd`) para el reporte.
 
