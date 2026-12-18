@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## v167 — 2026-12-18 (chat de reportes y compras)
+- Lo «Por día» del Costo de servicio (aceite, 4 L) se descuenta del inventario por CALENDARIO, no al hacer el corte (Jorge). `svCal()`: el primer equipo que abre el POS cada día descuenta los días que pasaron desde `config/servdia.d` (máx. 7), con transacción para no duplicar. Corre al cargar insumos y en el reloj. `svDia` en el corte ya no descuenta: solo guarda el costo del día (`res.svd`) para el reporte.
+
 ## v166 — 2026-12-18 (chat de reportes y compras)
 - Costo de servicio: aceite «por día» de 3 a 4 L (`SERVV` 4 → 5). Conteos de Jorge: 4 dic 40 L, compras 60 L, 18 dic 40 L → se usaron 60 L en 14 días (4.3 L/día); el sistema descontó 43.5 L (3 L por corte + ~4.5 L de recetas) y marcaba 56.5 L. Solo se descuenta en los días con corte de caja.
 
