@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## Ajuste en `config/ajrec.f` — 2026-12-18 (chat de reportes y compras)
+- Zanahoria ×0.55: conteo 4 dic 2 kg + compras 8 kg − 3.2 kg contados el 18 dic = 6.8 kg usados; las recetas descontaron 13 kg (el POS marcaba −3 kg).
+
 ## v169 — 2026-12-18 (chat de reportes y compras)
 - Insumos repetidos: «Jugo valle guayaba» → «Valle guayaba» y «Jugo valle mango» → «Valle mango» (`INSFIX.une`; las ventas y compras usan los «Valle …»). Nuevo 3er dato `1` en `une`: la existencia que queda es la contada del repetido (conteo de Jorge 18 dic: 26 guayaba, 17 mango), no la suma. Se aplica sola al abrir el POS un admin.
 
