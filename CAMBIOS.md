@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## v169 — 2026-12-18 (chat de reportes y compras)
+- Insumos repetidos: «Jugo valle guayaba» → «Valle guayaba» y «Jugo valle mango» → «Valle mango» (`INSFIX.une`; las ventas y compras usan los «Valle …»). Nuevo 3er dato `1` en `une`: la existencia que queda es la contada del repetido (conteo de Jorge 18 dic: 26 guayaba, 17 mango), no la suma. Se aplica sola al abrir el POS un admin.
+
 ## Ajuste en `config/ajrec.fix` — 2026-12-18 (chat de reportes y compras)
 - Aguas (tandas en `config/prepc`, que Claude no puede escribir): San Pedro Tamarindo ×2.5 (½ → 1¼ pieza por tanda; compras 3.7 pz cada 2 semanas vs recetas 1.4) y Canelón ×0.6 (50 → 30 g por tanda de horchata). Jamaica, piña, arroz, leche evaporada y azúcar quedan igual hasta tener conteos (compras 15-27% arriba de recetas, dentro de lo que mueve el inventario).
 
