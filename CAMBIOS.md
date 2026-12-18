@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## v171 — 2026-12-18 (chat de desarrollo)
+- Raspa II con datos de cocina: rinde ~3 kg por tanda (antes 3.5 estimado) y lleva 50-100 ml de aceite (se puso 75 ml). Costo ~110 pesos por kg preparado. `raspa2()` también reemplaza UNA vez la versión de v170 que no se haya cambiado a mano (r 3.5 y aceite 0.05); si alguien ya la editó, se respeta.
+
 ## v170 — 2026-12-18 (chat de desarrollo)
 - Receta nueva de la raspa («Raspa II», foto del cuaderno de cocina que mandó Jorge) en la preparación «※ Raspa de pescado»: 2 kg raspa, 1 kg cebolla, 1.5 kg jitomate, 150 g ajo, 8 chiles serranos (~65 g), 2 cdas cilantro (~8 g), ½ flanera mini de agua bendita (~60 ml), 5 hojas de laurel, 3 dedos de orégano (~2 g), 1 cda sopera de Knorr Suiza (~10 g) y aceite (~50 ml, estimado). Ya no lleva guajillo, vino blanco, combinado ni sal. Rendimiento 3.5 kg ESTIMADO (antes 2.1): pesar una tanda y corregirlo en la preparación. Texto de ingredientes y procedimiento actualizado.
 - `raspa2()`: reemplaza UNA vez la receta vieja guardada en `config/prepc` o en el celular (se reconoce porque trae «Vino blanco» o «Guajillo»); las demás preparaciones no se tocan.
