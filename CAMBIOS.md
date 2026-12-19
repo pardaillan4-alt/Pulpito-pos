@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## v172 — 2026-12-18 (chat de desarrollo)
+- Raspa II: chile serrano 60 g (Jorge); el chile del paso 3 es el mismo serrano, no lleva cuaresmeño aparte (texto del procedimiento corregido). `raspa2()` corrige el serrano de 65 g de v170/v171 sin tocar lo demás (respeta rendimiento u otros cambios hechos a mano).
+- Camarones: nueva opción «Con ensalada» +$12 (Preparación y extras). Usa la guarnición existente `GUARM["Con ensalada"]` → descuenta una porción de «※ Ensalada base». Sirve sobre todo en Aguachile y Plancha, que no traen ensalada; en los que ya la traen no descuenta una segunda porción. También sale en la página de pedidos por internet (menú público).
+
 ## v171 — 2026-12-18 (chat de desarrollo)
 - Raspa II con datos de cocina: rinde ~3 kg por tanda (antes 3.5 estimado) y lleva 50-100 ml de aceite (se puso 75 ml). Costo ~110 pesos por kg preparado. `raspa2()` también reemplaza UNA vez la versión de v170 que no se haya cambiado a mano (r 3.5 y aceite 0.05); si alguien ya la editó, se respeta.
 
