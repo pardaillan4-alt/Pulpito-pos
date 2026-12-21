@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## v174 — 2026-12-21 (chat de desarrollo)
+- Agotados: nueva sección «🥣 Salsas y preparaciones» (pedido de Jorge). Si se acaba una salsa (Veracruz, diabla, ajillo…) o el ajo dorado, cocina la marca una vez y se bloquean solas todas las opciones cuya receta la usa: el tamaño («Filete · Veracruz», «Ostiones · A la diabla») o la opción («Camarones/Pulpo/Filete/Mojarra · Diabla», «Tostada · Diabla +15»). Pide confirmación con la lista de lo que se bloquea. Lo bloqueado sale «agotado» en Pedido y en la página de pedidos por internet; en Agotados aparece en naranja «Sin Salsa …». «Ya hay» la libera. A las 5:00 vuelve a estar disponible como todo.
+- Se calcula con las recetas (también preparaciones dentro de otras: el ajo dorado va dentro de la salsa diabla y del mojo, así que bloquea ambos).
+- Botón «🚫 Agotados» en la barra de Cocina (quien tenga permiso de agotados; el puesto cocina ya lo tiene).
+- Datos: en `agot` la clave `n` puede ser el nombre de una preparación (empieza con «※», doc `p-<nombre>`). `S.agD` = lo marcado a mano; `S.ag` = marcado + bloqueado por preparaciones (`agSet`, `agPrepMap`, `agUsa`, `S.agP`, `agPor`, `tgp`, `AGPL`). Prueba nueva `t20.py`.
+
 ## v173 — 2026-12-21 (chat de desarrollo; propuesta del chat de reportes y compras)
 - Inventario: el descuento se hace por COMANDA. Al enviar, se suma lo de todos los platillos y cada insumo se guarda UNA sola vez (antes, una escritura por insumo por platillo). Menos escrituras a Firestore y menos datos que bajan a los demás celulares.
 - Las existencias se guardan como RESTA (`FieldValue.increment(-q)`), no como cantidad final: si dos celulares mandan comandas al mismo tiempo, Firebase suma las dos restas y ninguna se pierde. Igual en: anular con «regresar al inventario» (suma), costo de servicio por cobro (`svDesc`) y «Quitar» de mercancía recibida sin costo (`pcQuita`). Las compras y la mercancía recibida (`invAlta`) suman con `set({...,q:increment(+q)},{merge:true})`.
