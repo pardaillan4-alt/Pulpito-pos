@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## v173 — 2026-12-21 (chat de desarrollo; propuesta del chat de reportes y compras)
+- Inventario: el descuento se hace por COMANDA. Al enviar, se suma lo de todos los platillos y cada insumo se guarda UNA sola vez (antes, una escritura por insumo por platillo). Menos escrituras a Firestore y menos datos que bajan a los demás celulares.
+- Las existencias se guardan como RESTA (`FieldValue.increment(-q)`), no como cantidad final: si dos celulares mandan comandas al mismo tiempo, Firebase suma las dos restas y ninguna se pierde. Igual en: anular con «regresar al inventario» (suma), costo de servicio por cobro (`svDesc`) y «Quitar» de mercancía recibida sin costo (`pcQuita`). Las compras y la mercancía recibida (`invAlta`) suman con `set({...,q:increment(+q)},{merge:true})`.
+- Funciones: `invRes(o,sg)` (resta/suma un mapa {insumo: cantidad}; la resta lleva 6 decimales), `gastoAc(l,o)`, `gastoL(L)` (usa `enviar`), `gasto(l)` queda como envoltura. `incV(n)` marca el increment para que «Reintentar» lo guarde en el celular (`fsSer`) y lo repita igual (`fsHid`); nunca se reintenta con una cantidad fija.
+- Lo que llega de la nube se redondea a 3 decimales (las sumas pueden dejar 9.472000000000001).
+- Sin cambios en recetas, ajustes AJ/FIX, rendimiento ni en `calibra_recetas.py` (que usa `lineas` y `conteos`, no las escrituras de `insumos`). `svCal` sigue con su transacción.
+- Prueba nueva `t19.py`.
+
 ## v172 — 2026-12-18 (chat de desarrollo)
 - Raspa II: chile serrano 60 g (Jorge); el chile del paso 3 es el mismo serrano, no lleva cuaresmeño aparte (texto del procedimiento corregido). `raspa2()` corrige el serrano de 65 g de v170/v171 sin tocar lo demás (respeta rendimiento u otros cambios hechos a mano).
 - Camarones: nueva opción «Con ensalada» +$12 (Preparación y extras). Usa la guarnición existente `GUARM["Con ensalada"]` → descuenta una porción de «※ Ensalada base». Sirve sobre todo en Aguachile y Plancha, que no traen ensalada; en los que ya la traen no descuenta una segunda porción. También sale en la página de pedidos por internet (menú público).

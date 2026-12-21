@@ -50,7 +50,7 @@ window.__Q = []; window.__W = [];
   };
   const fs = () => db;
   class FieldValueSentinel { constructor(k) { this.__fv = k; } }
-  fs.FieldValue = { delete: () => new FieldValueSentinel('delete'), increment: n => n, serverTimestamp: () => Date.now(), arrayUnion: (...a) => a };
+  fs.FieldValue = { delete: () => new FieldValueSentinel('delete'), increment: n => Object.assign(new FieldValueSentinel('increment'), { n }), serverTimestamp: () => Date.now(), arrayUnion: (...a) => a };
   fs.DocumentReference = DocumentReference; fs.CollectionReference = CollectionReference; fs.Query = Query;
   const fb = {
     initializeApp() {},

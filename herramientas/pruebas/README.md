@@ -13,6 +13,7 @@ Prueban el POS en un celular simulado (Chromium con Playwright), sin tocar la ba
 - `t9.py`: v132 (prueba): aviso «Listo» con la pantalla apagada por ntfy (configurar, mandar prueba, aviso al marcar listo, Deshacer, quitar).
 - `t17.py`: v154: pedidos por internet (el POS publica el menú, la página `/pedir/` arma y manda el pedido, el POS lo acepta o rechaza; limpieza de lo que escribe el cliente).
 - `t18.py`: v160/v164: «🔄 Actualizar» reinicia la app, nunca se usa disableNetwork/enableNetwork, recuperación cuando Firebase se traba (reinicio y «Reparar este celular»), «Primer uso» no sale en un celular con usuarios, aviso al mesero si su comanda no sale.
+- `t19.py`: v173: descuento de inventario por comanda (una resta por insumo, mismo total que antes), anular/costo de servicio con increment, redondeo de lo que llega de la nube, «Reintentar» repite la misma resta. El Firebase de prueba devuelve `{__fv:"increment",n}`.
 
 Cómo correrlas (Python 3 con Playwright y Chromium; `t6.py` usa openpyxl):
 
