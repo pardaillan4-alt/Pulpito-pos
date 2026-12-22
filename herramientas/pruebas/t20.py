@@ -56,6 +56,11 @@ with sync_playwright() as p:
     ck(pg.evaluate("S.ag.has('Filete|Veracruz')&&S.ag.has('Mojarra#Veracruz+15')"), 'lo marcado en otro celular bloquea aquí (Filete Veracruz, Mojarra Veracruz)')
     pg.evaluate("()=>{agLee(__snap([{id:'p-Salsa_Veracruz',n:'※ Salsa Veracruz',at:Date.now()-2*864e5,u:'c'}]));draw()}"); pg.wait_for_timeout(100)
     ck(not pg.evaluate("S.ag.has('Filete|Veracruz')"), 'al día siguiente (5:00) vuelve a estar disponible')
+    # v175: una preparación dentro de otra no bloquea (el ajo dorado va en la salsa diabla, pero hay aparte)
+    pg.evaluate("()=>{agLee(__snap([{id:'p-Ajo_dorado',n:'※ Ajo dorado',at:Date.now(),u:'c'}]));draw()}"); pg.wait_for_timeout(100)
+    ck(pg.evaluate("S.ag.has('Camarones#Mojo')&&S.ag.has('Filete#Mojo')"), 'ajo dorado agotado bloquea lo «al mojo»')
+    ck(pg.evaluate("!S.ag.has('Camarones#Diabla')&&!S.ag.has('Ostiones|A la diabla')"), 'ajo dorado agotado NO bloquea la diabla (la salsa ya hecha sí hay)')
+    pg.evaluate("()=>{agLee(__snap([]));draw()}")
     # Cocina tiene atajo
     pg.evaluate("()=>{S.v='cocina';S.sub='';draw()}"); pg.wait_for_timeout(100)
     ck('🚫 Agotados' in pg.inner_text('#app'), 'en Cocina hay botón «🚫 Agotados»')

@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## v175 — 2026-12-21 (chat de desarrollo)
+- Agotados de preparaciones: solo bloquean las opciones cuya receta usa la preparación DIRECTO. Una preparación dentro de otra ya no bloquea (Jorge: hay ajo dorado aparte para la salsa diabla). Ajo dorado agotado bloquea solo lo «al mojo» (Camarones, Pulpo, Filete, Mojarra, Jaibas al mojo de ajo), ya no la diabla.
+
 ## v174 — 2026-12-21 (chat de desarrollo)
 - Agotados: nueva sección «🥣 Salsas y preparaciones» (pedido de Jorge). Si se acaba una salsa (Veracruz, diabla, ajillo…) o el ajo dorado, cocina la marca una vez y se bloquean solas todas las opciones cuya receta la usa: el tamaño («Filete · Veracruz», «Ostiones · A la diabla») o la opción («Camarones/Pulpo/Filete/Mojarra · Diabla», «Tostada · Diabla +15»). Pide confirmación con la lista de lo que se bloquea. Lo bloqueado sale «agotado» en Pedido y en la página de pedidos por internet; en Agotados aparece en naranja «Sin Salsa …». «Ya hay» la libera. A las 5:00 vuelve a estar disponible como todo.
 - Se calcula con las recetas (también preparaciones dentro de otras: el ajo dorado va dentro de la salsa diabla y del mojo, así que bloquea ambos).

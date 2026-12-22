@@ -578,9 +578,9 @@ agLab=k=>{if(k[0]=="※")return k.replace(/^※\s*/,"");let p=k.split("#");if(p.
 /* v174: preparaciones agotadas (salsas, ajo dorado…). Clave = nombre de la preparación («※ Salsa Veracruz»). Bloquea cada tamaño cuya receta la usa
    («Filete|Veracruz») y cada opción que la agrega («Camarones#Diabla»). S.agD = lo marcado a mano; S.ag = marcado + bloqueado (lo que usan Pedido, Cobrar y la página web); S.agP = clave bloqueada → preparaciones. */
 let AGPX=null;
-function agUsa(r,o,d){(r||[]).forEach(([i])=>{if(PREPC[i]&&!o.has(i)){o.add(i);if(d<6)try{agUsa(prepIng(i),o,d+1)}catch(e){}}});return o}
+function agUsa(r,o){(r||[]).forEach(([i])=>{if(PREPC[i])o.add(i)});return o} /* v175: solo lo que la receta usa directo; una preparación dentro de otra (ajo dorado dentro de la salsa diabla) no bloquea, porque la salsa ya hecha sigue habiendo */
 function agPrepMap(){const K=Object.keys(PREPC).length+"|"+M.length+"|"+M.reduce((a,x)=>a+x.v.length+(x.m||[]).length,0);if(AGPX&&AGPX.k==K)return AGPX.m;const m={},add=(p,k)=>{(m[p]=m[p]||new Set()).add(k)};
-  M.forEach(x=>x.v.forEach((v,vi)=>{let b;try{b=agUsa(recDe(x,vi,[]),new Set(),0)}catch(e){b=new Set()}b.forEach(p=>add(p,x.n+"|"+v[0]));(x.m||[]).forEach(mm=>{let u;try{u=agUsa(recDe(x,vi,[mm]),new Set(),0)}catch(e){return}u.forEach(p=>{if(!b.has(p))add(p,x.n+"#"+mm)})})}));AGPX={k:K,m};return m}
+  M.forEach(x=>x.v.forEach((v,vi)=>{let b;try{b=agUsa(recDe(x,vi,[]),new Set())}catch(e){b=new Set()}b.forEach(p=>add(p,x.n+"|"+v[0]));(x.m||[]).forEach(mm=>{let u;try{u=agUsa(recDe(x,vi,[mm]),new Set())}catch(e){return}u.forEach(p=>{if(!b.has(p))add(p,x.n+"#"+mm)})})}));AGPX={k:K,m};return m}
 function agSet(){const t=dia0();S.agD=new Set(Object.keys(AGD).filter(k=>!(AGD[k].at>0)||AGD[k].at>=t));const A=new Set(S.agD),P={},ps=[...S.agD].filter(k=>k[0]=="※");if(ps.length){const m=agPrepMap();ps.forEach(p=>(m[p]||[]).forEach(k=>{A.add(k);(P[k]=P[k]||[]).push(p)}))}S.ag=A;S.agP=P}
 function agPor(k){return (S.agP[k]||[]).map(agLab).join(", ")}
 function agLee(s){const A={};s.docs.forEach(d=>{const v=d.data()||{};if(v.n)A[v.n]={at:+v.at||0,u:v.u||"",id:d.id}});AGD=A;agRevisa(1)}
