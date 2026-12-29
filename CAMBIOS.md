@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## v176 — 2026-12-29 (chat de desarrollo)
+- Agotados: «Especial de mariscos» ahora se agota platillo por platillo (Queso fundido, Encazuelada, Omelet, Ensalada, Espagueti), más el botón «(todo)» (pedido de Jorge).
+- Corregido: un platillo agotado completo no se marcaba agotado en la página de pedidos por internet (`webMenu`, `webLn` ahora revisan también el nombre del platillo).
+
 ## v175 — 2026-12-21 (chat de desarrollo)
 - Agotados de preparaciones: solo bloquean las opciones cuya receta usa la preparación DIRECTO. Una preparación dentro de otra ya no bloquea (Jorge: hay ajo dorado aparte para la salsa diabla). Ajo dorado agotado bloquea solo lo «al mojo» (Camarones, Pulpo, Filete, Mojarra, Jaibas al mojo de ajo), ya no la diabla.
 
