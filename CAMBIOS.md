@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## v177 — 2026-12-29 (chat de desarrollo)
+- «↔ Mover mesa» ahora mueve SOLO la cuenta abierta (antes se llevaba todas las cuentas separadas de la mesa). Si la mesa tiene otras cuentas, hay una casilla «Mover todas las cuentas» (pedido de Jorge). Se puede sumar una cuenta a otra, también para volver a juntarlas.
+
 ## v176 — 2026-12-29 (chat de desarrollo)
 - Agotados: «Especial de mariscos» ahora se agota platillo por platillo (Queso fundido, Encazuelada, Omelet, Ensalada, Espagueti), más el botón «(todo)» (pedido de Jorge).
 - Corregido: un platillo agotado completo no se marcaba agotado en la página de pedidos por internet (`webMenu`, `webLn` ahora revisan también el nombre del platillo).
