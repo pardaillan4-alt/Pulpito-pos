@@ -75,6 +75,15 @@ with sync_playwright() as p:
     ck(pg.evaluate("webMenu().it.find(x=>x.n=='Especial de mariscos').v.every(v=>v.a)"), 'agotar todo también se ve en la página de pedidos')
     ck('Agotado (todo)' in pg.inner_text('#app'), 'con todo agotado cada botón lo dice')
     pg.evaluate("agQuita('Especial de mariscos')"); pg.wait_for_timeout(100)
+    # v178: «Postres» se agota uno por uno
+    pg.evaluate("()=>{S.v='mas';S.sub='agot';S.sh=null;draw()}"); pg.wait_for_timeout(100)
+    tx = pg.inner_text('#app')
+    ck(all('Postre · ' + v in tx for v in ['Duraznos en almíbar', 'Flan napolitano', 'Chongos zamoranos']) and 'Postres (todos)' in tx, 'un botón por cada postre y uno para todos')
+    pg.get_by_role('button', name='Postre · Flan napolitano').click(); pg.wait_for_timeout(100)
+    r = pg.evaluate("()=>{const x=M.find(x=>x.n=='Postres');return x.v.map(v=>S.ag.has(x.n+'|'+v[0]))}")
+    ck(r == [False, True, False], f'solo el flan queda agotado ({r})')
+    ck(pg.evaluate("webMenu().it.find(x=>x.n=='Postres').v.filter(v=>v.a).map(v=>v.l)") == ['Flan napolitano'], 'la página de pedidos marca solo el flan')
+    pg.evaluate("agQuita('Postres|Flan napolitano')"); pg.wait_for_timeout(100)
     # Cocina tiene atajo
     pg.evaluate("()=>{S.v='cocina';S.sub='';draw()}"); pg.wait_for_timeout(100)
     ck('🚫 Agotados' in pg.inner_text('#app'), 'en Cocina hay botón «🚫 Agotados»')

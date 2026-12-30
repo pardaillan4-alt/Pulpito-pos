@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## v178 — 2026-12-29 (chat de desarrollo)
+- Agotados: «Postres» se agota uno por uno (Duraznos en almíbar, Flan napolitano, Chongos zamoranos), más el botón «(todos)» (pedido de Jorge). La lista de platillos separados está en `AGSEP`.
+
 ## v177 — 2026-12-29 (chat de desarrollo)
 - «↔ Mover mesa» ahora mueve SOLO la cuenta abierta (antes se llevaba todas las cuentas separadas de la mesa). Si la mesa tiene otras cuentas, hay una casilla «Mover todas las cuentas» (pedido de Jorge). Se puede sumar una cuenta a otra, también para volver a juntarlas.
 
