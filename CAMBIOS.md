@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## v182 — 2026-12-30 (canal director-de-sistemas): contador de lecturas de Firestore
+- Cada celular cuenta lo que lee y escribe en Firestore y deja su total del día en `config/lecturas`. Sirve para el informe de cada domingo (pedido de Jorge) sin activar facturación en Google.
+- No cambia ninguna pantalla. No lleva nombres ni ventas: solo totales, por hora y por puesto (mesero, cocina, admin).
+- Manda su cuenta como máximo cada 30 min y solo si subió 25 lecturas o más; al apagar la pantalla, cada 10 min.
+- Prueba nueva `t24.mjs`: compara la cuenta con lo que cobra el Firestore de mentira en un domingo simulado. `sim.mjs` ahora también da `docChanges()`.
+
 ## v181 — 2026-12-30 (canal director-de-sistemas): Documentación en Más
 - Botón nuevo «📚 Documentación» en Más (pedido de Jorge): manual, recetario, puestos y demás documentos del local, con buscador y letra más grande.
 - Los documentos NO están en este repositorio (es público). Viven en Firestore, colección `documentos` (`_indice` y uno por documento), y los sube un administrador con el archivo que prepara Claude («Subir documentos»).

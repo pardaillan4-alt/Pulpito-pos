@@ -27,3 +27,4 @@ Para `t4.py` y `t5.py` hace falta el SDK real de Firebase 10.12.2 en esta carpet
 (o la variable `FIREBASE_NM` con la carpeta `node_modules/firebase`). Cada prueba termina con «FALLAS: 0» si todo está bien.
 - `t23.mjs`: v180: lecturas a la medida (quién lee en vivo, inventario y recetas guardados, avisos entre celulares, sin internet, cuota agotada). Corre con `node herramientas/pruebas/t23.mjs`, sin navegador; usa `sim.mjs` (varios celulares y un Firestore de mentira que cuenta lecturas).
 - `t20.py`: v174: salsas y preparaciones agotadas (bloquean las opciones que las usan, confirmación, página web, «Ya hay», se borran a las 5:00, botón en Cocina).
+- `t24.mjs`: v182: contador de lecturas (cuenta contra lo cobrado en un domingo simulado, costo del contador, cambio de día, sin cuota y con la memoria llena). Corre con `node herramientas/pruebas/t24.mjs`.
