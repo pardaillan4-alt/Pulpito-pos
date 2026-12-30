@@ -309,6 +309,7 @@ with sync_playwright() as p:
 
     # =============================================================== 6. resumen del día en el corte
     pg, errs = nueva()
+    pg.evaluate("()=>{S.v='mas';S.sub='corte';draw()}"); pg.wait_for_timeout(120)  # v180: S.hoy se lee al entrar al corte
     pg.evaluate("""()=>{const n=Date.now(),h=36e5;S.cortes=[];
       S.hoy=[{id:'l1',n:'Cóctel de camarón',c:'Cócteles',txt:'1× Cóctel de camarón Grande',p:250,at:n-3.5*h,u:'m1',paid:true},
              {id:'l2',n:'Cerveza',c:'Bebidas',txt:'2× Cerveza Victoria',p:110,at:n-3.4*h,u:'m1',paid:true},

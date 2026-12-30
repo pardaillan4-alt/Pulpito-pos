@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## v180 — 2026-12-29 (canal director-de-sistemas): lecturas a la medida, para no agotar la cuota de Firestore
+- Motivo: el 20 dic se agotó la cuota gratis (50,000 lecturas). Medido en Firebase el 29 dic, la v173 casi no bajó las lecturas: cada celular seguía leyendo en vivo TODO el inventario (cada comanda se cobraba una vez por celular), leía dos veces cada platillo (`lineas` abiertas y `lineas` de hoy) y releía todo al volver después de 30 min.
+- `insumos` y las ventas de hoy (`S.hoy`) se leen en vivo SOLO en las pantallas de Más que las usan (`LVS`): corte, cierre, inventario, existencias, conteo, compras, reportes, recetas… Se sueltan 5 min después de salir o al apagar la pantalla.
+- Fuera de ahí, `insumos`, `recetas` y `productos` salen de lo guardado en el celular (`vLee`). Se bajan de la nube una vez al día (20 h) o cuando `config/cambios` avisa que otro celular guardó una receta, un producto, un insumo nuevo o una unidad (`vMarca`, desde `fsGuard`).
+- `ci`: solo se leen las cuentas con `n>0` (las cobradas quedan en `n:0` para siempre).
+- NO cambian: descuento de inventario, recetas, cobros, corte de caja, comandas a Cocina ni la forma de guardar los datos. `pagos` y `movs` siguen con su lectura de 7 días.
+- Prueba nueva `t23.mjs` (Node, sin navegador) con `sim.mjs`, un simulador de varios celulares que cobra lecturas como Firestore. `t7.py` abre el corte antes de poner sus ventas de prueba.
+
 ## v179 (2026-12-29, chat de desarrollo)
 - Agotados: jugos y limonadas (Jugo, Limonada, Naranjada, Piñada, Clamato), refrescos, cervezas y café se agotan uno por uno, o todos con «(todos)».
 - El mesero puede agotar bebidas (solo bebidas) con «🚫 Bebidas agotadas», en Mesas y en la categoría Bebidas del pedido.

@@ -1,0 +1,60 @@
+// Simulador de lecturas de Firestore: corre el JavaScript REAL del POS en varios «celulares» sin navegador
+// (DOM de mentira) contra un Firestore de mentira que cobra lecturas con las reglas publicadas:
+// 1 por documento al abrir una consulta (solo lo cambiado si se cortó hace menos de 30 min), 1 por cada alta, cambio o salida en vivo.
+import vm from 'node:vm'; import fs from 'node:fs';
+export let NOW = 0; const Q = []; let SEQ = 0;
+export const setNow = t => { NOW = t };
+export async function run(until) { for (;;) { for (let i = 0; i < 12; i++) await null; Q.sort((a, b) => a.t - b.t || a.s - b.s); const e = Q[0]; if (!e || e.t > until) break; Q.shift(); if (e.dead) continue; NOW = Math.max(NOW, e.t); if (e.cl && e.cl.off) { if (e.iv) { e.t = NOW + e.iv; Q.push(e) } else { e.cl.held.push(e) } continue } try { e.f() } catch (x) { (e.cl ? e.cl.errs : console.error)(x) } if (e.iv && !e.dead) { e.t = NOW + e.iv; e.s = ++SEQ; Q.push(e) } } NOW = until; for (let i = 0; i < 12; i++) await null }
+const timer = (cl, f, ms, iv) => { const e = { t: NOW + Math.max(0, +ms || 0), f, s: ++SEQ, cl, iv: iv ? Math.max(15000, +ms || 1000) : 0 }; Q.push(e); return e };
+const cp = x => x === undefined ? undefined : JSON.parse(JSON.stringify(x));
+class Inc { constructor(n) { this.n = n } }
+class Del { }
+const ap = (old, x, merge) => { const o = merge ? { ...old } : {}; for (const [k, v] of Object.entries(x)) { if (v instanceof Inc) o[k] = (+((old || {})[k]) || 0) + v.n; else if (v instanceof Del) delete o[k]; else if (merge && v && typeof v == 'object' && !Array.isArray(v)) o[k] = ap((old || {})[k] || {}, v, true); else o[k] = v } return o };
+export class Server {
+  constructor() { this.c = {}; this.ch = []; this.reads = {}; this.writes = 0; this.cls = []; this.fail = false }
+  col(n) { return this.c[n] || (this.c[n] = new Map()) }
+  bill(cl, n, k, why) { if (!k) return; const d = new Date(NOW - 8 * 36e5).toISOString().slice(0, 10); (this.reads[d] = this.reads[d] || { tot: 0, by: {}, cl: {} }); const r = this.reads[d]; r.tot += k; const w = n + ' · ' + why; r.by[w] = (r.by[w] || 0) + k; r.cl[cl] = (r.cl[cl] || 0) + k }
+  write(n, id, nv) { this.writes++; const m = this.col(n), ov = m.get(id); if (nv) m.set(id, nv); else m.delete(id); this.ch.push([NOW, n, id, ov, nv]); this.cls.forEach(c => c.srv(n, id, ov, nv)) }
+}
+const mt = (w, v) => !!v && w.every(([f, o, x]) => { const y = v[f]; if (y === undefined) return false; return o == '==' ? y === x : o == '>=' ? y >= x : o == '<=' ? y <= x : o == '>' ? y > x : o == '<' ? y < x : o == 'in' ? x.includes(y) : false });
+export class Client {
+  constructor(srv, name, code, disk) { this.srv_ = srv; this.name = name; this.disk = disk || { ls: {}, cache: {}, res: {} }; this.L = []; this.held = []; this.off = false; this.err = []; this.pend = []; srv.cls.push(this); this.boot(code) }
+  errs(e) { this.err.push(String(e && e.stack || e).slice(0, 400)) }
+  cc(n) { return this.disk.cache[n] || (this.disk.cache[n] = {}) }
+  kill() { this.dead = true; this.L.forEach(l => { if (l.on) this.disk.res[l.key] = NOW }); this.srv_.cls = this.srv_.cls.filter(c => c != this); Q.forEach(e => { if (e.cl == this) e.dead = true }) }
+  // pantalla apagada: se corta la conexión; al volver se cobra según el tiempo
+  hide() { this.vis = 'hidden'; this.doc.hidden = true; this.fire('visibilitychange'); this.L.forEach(l => { if (l.on) this.disk.res[l.key] = NOW }); this.off = true }
+  show() { this.off = false; this.vis = 'visible'; this.doc.hidden = false; this.held.splice(0).forEach(e => { e.t = NOW; Q.push(e) }); this.pend.splice(0).forEach(f => f()); this.L.filter(l => l.on).forEach(l => this.attach(l)); this.fire('visibilitychange') }
+  fire(n) { (this.ev[n] || []).forEach(f => { try { f({}) } catch (e) { this.errs(e) } }) }
+  attach(l) { if (this.off) return; const S = this.srv_; if (S.fail) { if (l.er) l.er({ code: 'resource-exhausted' }); return } const m = [...S.col(l.n)].filter(([, v]) => mt(l.w, v)), last = this.disk.res[l.key]; let k;
+    if (last && NOW - last < 30 * 6e4) k = S.ch.filter(([t, n, , ov, nv]) => t > last && n == l.n && (mt(l.w, ov) || mt(l.w, nv))).map(x => x[2]).filter((x, i, a) => a.indexOf(x) == i).length; else k = Math.max(1, m.length);
+    S.bill(this.name, l.lab, k, 'al abrir'); const c = this.cc(l.n); Object.keys(c).forEach(id => { if (mt(l.w, c[id]) && !m.some(x => x[0] == id)) { if (S.col(l.n).has(id)) c[id] = cp(S.col(l.n).get(id)); else delete c[id] } }); m.forEach(([id, v]) => c[id] = cp(v)); l.live = true; this.emit(l, false) }
+  emit(l, fromCache) { timer(this, () => { if (l.on) l.cb(this.snap(l, fromCache)) }, 20) }
+  snap(l, fromCache) { const c = this.cc(l.n), D = Object.keys(c).filter(id => mt(l.w, c[id])); return { docs: D.map(id => ({ id, exists: true, data: () => cp(c[id]), metadata: { hasPendingWrites: false } })), metadata: { fromCache: !!fromCache }, size: D.length, empty: !D.length } }
+  srv(n, id, ov, nv) { if (this.off) return; let any = false; this.L.forEach(l => { if (!l.on || !l.live || l.n != n) return; const a = mt(l.w, ov), b = mt(l.w, nv); if (a || b) { this.srv_.bill(this.name, l.lab, 1, 'en vivo'); any = true; this.emit(l, false) } }); if (any) { if (nv) this.cc(n)[id] = cp(nv); else delete this.cc(n)[id] } }
+  local(n, id, f) { const c = this.cc(n), nv = f(c[id]); if (nv) c[id] = nv; else delete c[id]; const go = () => { const s = this.srv_.col(n).get(id); this.srv_.write(n, id, f(s)) }; this.L.forEach(l => { if (l.on && l.n == n) this.emit(l, false) }); if (this.off) this.pend.push(go); else go(); return Promise.resolve() }
+  fb() { const me = this, lab = (n, w) => n == 'lineas' ? (w.some(x => x[0] == 'paid') ? 'comandas abiertas' : 'ventas de hoy') : n;
+    class DocumentReference { constructor(n, id) { this.n = n; this.id = id; this.path = n + '/' + id }
+      set(x, o) { return me.local(this.n, this.id, old => ap(old, x, !!(o && o.merge))) }
+      update(x) { return me.local(this.n, this.id, old => old ? ap(old, x, true) : old) }
+      delete() { return me.local(this.n, this.id, () => null) }
+      get() { me.srv_.bill(me.name, this.n, 1, 'suelta'); const v = me.srv_.col(this.n).get(this.id); return Promise.resolve({ exists: !!v, id: this.id, data: () => cp(v) }) }
+      onSnapshot(...a) { const cb = a.find(f => typeof f == 'function'); me.srv_.bill(me.name, this.n, 1, 'al abrir'); const v = me.srv_.col(this.n).get(this.id); timer(me, () => cb({ exists: !!v, data: () => cp(v), metadata: {} }), 20); return () => { } } }
+    class Query { constructor(n, w) { this.n = n; this.w = w || []; this.path = n }
+      where(f, o, v) { return new Query(this.n, [...this.w, [f, o, v]]) } orderBy() { return this } limit(k) { const q = new Query(this.n, this.w); q.k = k; return q }
+      get(o) { const l = { n: this.n, w: this.w, key: JSON.stringify([this.n, this.w]), lab: lab(this.n, this.w) }; if (o && o.source == 'cache') return Promise.resolve(me.snap(l, true)); if (me.off || me.srv_.fail) return Promise.reject({ code: 'resource-exhausted' });
+        const m = [...me.srv_.col(this.n)].filter(([, v]) => mt(this.w, v)).slice(0, this.k || 1e9); me.srv_.bill(me.name, l.lab, Math.max(1, m.length), 'de una vez'); const c = me.cc(this.n); if (!this.k) Object.keys(c).forEach(id => { if (mt(this.w, c[id])) delete c[id] }); m.forEach(([id, v]) => c[id] = cp(v)); return Promise.resolve(me.snap(l, false)) }
+      onSnapshot(...a) { const i = a.findIndex(f => typeof f == 'function'), l = { n: this.n, w: this.w, key: JSON.stringify([this.n, this.w]), lab: lab(this.n, this.w), cb: a[i], er: a[i + 1], on: true }; me.L.push(l); if (Object.values(me.cc(this.n)).some(v => mt(this.w, v))) me.emit(l, true); me.attach(l); return () => { l.on = false; me.disk.res[l.key] = NOW } } }
+    class CollectionReference extends Query { doc(id) { return new DocumentReference(this.n, id || 'a' + (++SEQ)) } add(x) { const d = this.doc(); return d.set(x).then(() => d) } }
+    const db = { enablePersistence: () => Promise.resolve(), collection: n => new CollectionReference(n), doc: p => new DocumentReference(...p.split('/')), runTransaction: f => { const W = []; return Promise.resolve(f({ get: r => r.get(), set: (r, x, o) => W.push(() => r.set(x, o)), update: (r, x) => W.push(() => r.update(x)) })).then(v => { W.forEach(w => w()); return v }) }, batch: () => ({ set() { }, update() { }, delete() { }, commit: () => Promise.resolve() }) };
+    const F = () => db; F.FieldValue = { increment: n => new Inc(n), delete: () => new Del(), serverTimestamp: () => NOW }; F.DocumentReference = DocumentReference; F.CollectionReference = CollectionReference; F.Query = Query;
+    return { initializeApp() { }, auth: () => ({ onAuthStateChanged(f) { timer(me, () => f({ uid: 'x' }), 1); return () => { } } }), firestore: F } }
+  boot(code) { const me = this, ev = this.ev = {}; const el = () => { const o = { style: {}, dataset: {}, classList: { toggle() { }, add() { }, remove() { }, contains() { return false } }, value: '', innerHTML: '', textContent: '', scrollTop: 0, children: [], hidden: false }; return new Proxy(o, { get(t, k) { if (k in t) return t[k]; if (k === Symbol.toPrimitive) return () => ''; if (typeof k == 'string' && /^(querySelectorAll|getElementsBy)/.test(k)) return () => []; if (k == 'querySelector' || k == 'closest') return () => null; if (k == 'getBoundingClientRect') return () => ({ left: 0, top: 0, width: 0, height: 0 }); return () => el() } }) };
+    const els = {}, doc = this.doc = { hidden: false, get visibilityState() { return me.vis }, documentElement: el(), body: el(), activeElement: null, head: el(), querySelector: q => /^#[\w-]+$|^nav$/.test(q) ? (els[q] = els[q] || el()) : null, getElementById: q => els['#' + q] || (['fsb', 'offb', 'toast', 'app'].includes(q) ? els['#' + q] = el() : null), querySelectorAll: () => [], createElement: el, addEventListener: (n, f) => (ev[n] = ev[n] || []).push(f), removeEventListener() { } };
+    this.vis = 'visible'; const ls = this.disk.ls;
+    class D extends Date { constructor(...a) { a.length ? super(...a) : super(NOW) } static now() { return NOW } }
+    const g = { console: { log() { }, warn() { }, error: e => me.errs(e) }, document: doc, navigator: { onLine: true, userAgent: 'sim', clipboard: {}, vibrate() { } }, localStorage: { getItem: k => k in ls ? ls[k] : null, setItem: (k, v) => { ls[k] = String(v) }, removeItem: k => { delete ls[k] } }, sessionStorage: { getItem: () => null, setItem() { }, removeItem() { } }, location: { search: '', pathname: '/', origin: 'x', hostname: 'x', href: 'x', reload() { me.reloads = (me.reloads || 0) + 1 } }, history: { replaceState() { }, pushState() { }, back() { } }, scrollTo() { }, scrollY: 0, innerWidth: 400, innerHeight: 800, matchMedia: () => ({ matches: false, addEventListener() { }, addListener() { } }), addEventListener: (n, f) => (ev[n] = ev[n] || []).push(f), removeEventListener() { }, setTimeout: (f, ms) => timer(me, f, ms), clearTimeout: e => { if (e) e.dead = true }, setInterval: (f, ms) => timer(me, f, ms, 1), clearInterval: e => { if (e) e.dead = true }, requestAnimationFrame: f => timer(me, f, 16), caches: { keys: () => Promise.resolve([]), open: () => Promise.resolve({ match: () => Promise.resolve(null) }) }, fetch: () => Promise.reject(new Error('sin red')), Date: D, crypto: { getRandomValues: a => a, randomUUID: () => 'u' + (++SEQ) }, URL, Blob, btoa, atob, TextEncoder, TextDecoder, Notification: undefined, FIREBASE_CONFIG: { apiKey: 'x', projectId: 'x' }, firebase: this.fb(), Audio: function () { return el() }, Image: class { set src(v) { timer(me, () => this.onerror && this.onerror(), 1) } }, performance: { now: () => NOW }, alert() { }, structuredClone };
+    g.window = g; g.self = g; g.top = g; g.globalThis = g; this.ctx = vm.createContext(g); vm.runInContext(code + '\n;globalThis.__e=s=>eval(s);', this.ctx, { filename: 'pos.js' }) }
+  ev$(s) { return this.ctx.__e(s) }
+}
+export const code = f => { const s = fs.readFileSync(f, 'utf8'); const i = s.indexOf('<script>\nlet FBERR'); return s.slice(i + 9, s.lastIndexOf('</script>')) };
