@@ -167,18 +167,18 @@ with sync_playwright() as p:
     pg.evaluate("()=>{S.v='mas';S.sub='';draw()}"); pg.wait_for_timeout(150)
     secs = pg.evaluate("[...document.querySelectorAll('.mg')].map(s=>s.querySelector('h2').textContent+': '+[...s.querySelectorAll('.mb b')].map(b=>b.textContent).join(', '))")
     print('Más:', secs)
-    ck(len(secs) == 4, 'Más en 4 secciones')
+    ck(len(secs) == 5, 'Más en 5 secciones')
     nb = pg.evaluate("document.querySelectorAll('.mb').length")
-    ck(nb == 17, f'están las 17 pantallas ({nb})')
+    ck(nb == 18, f'están las 18 pantallas ({nb})')
     pg.locator('.mb', has_text='Existencias').click(); pg.wait_for_timeout(200)
     ck(pg.evaluate("S.sub") == 'exis' and '← Más' in pg.inner_text('.mh'), 'abre la pantalla con «← Más» arriba')
     pg.locator('.mh .chip').click(); pg.wait_for_timeout(100)
-    ck(pg.evaluate("S.sub") == '' and pg.locator('.mg').count() == 4, '«← Más» regresa a las secciones')
+    ck(pg.evaluate("S.sub") == '' and pg.locator('.mg').count() == 5, '«← Más» regresa a las secciones')
     pg.evaluate("()=>{S.v='mas';S.sub='corte';draw()}")
     pg.locator('nav button[data-v="mas"]').click(); pg.wait_for_timeout(100)
-    ck(pg.locator('.mg').count() == 4, 'tocar «Más» abajo/arriba regresa a las secciones')
+    ck(pg.locator('.mg').count() == 5, 'tocar «Más» abajo/arriba regresa a las secciones')
     # permisos
-    for rol, ex, want in [('cocina', '', ['Cierre del día', 'Agotados', 'Configuración']), ('mesero', 'gastos', ['Gastos', 'Configuración']), ('mesero', 'recibir', ['Recibir mercancía', 'Configuración']), ('cajero', '', None)]:
+    for rol, ex, want in [('cocina', '', ['Cierre del día', 'Agotados', 'Documentación', 'Configuración']), ('mesero', 'gastos', ['Gastos', 'Documentación', 'Configuración']), ('mesero', 'recibir', ['Recibir mercancía', 'Documentación', 'Configuración']), ('cajero', '', None)]:
         pg.evaluate(f"()=>{{S.u={{id:'z',nombre:'Prueba',rol:'{rol}',ex:'{ex}'}};S.us={{a:{{id:'a',nombre:'Jorge',rol:'admin'}},z:S.u}};S.v='mas';S.sub='';draw()}}")
         pg.wait_for_timeout(80)
         names = pg.evaluate("[...document.querySelectorAll('.mb b')].map(b=>b.textContent)")

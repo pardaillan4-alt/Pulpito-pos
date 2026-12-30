@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## v181 — 2026-12-30 (canal director-de-sistemas): Documentación en Más
+- Botón nuevo «📚 Documentación» en Más (pedido de Jorge): manual, recetario, puestos y demás documentos del local, con buscador y letra más grande.
+- Los documentos NO están en este repositorio (es público). Viven en Firestore, colección `documentos` (`_indice` y uno por documento), y los sube un administrador con el archivo que prepara Claude («Subir documentos»).
+- Cada documento dice quién lo ve: todos los que tienen Más, cocina y administradores, o solo administradores.
+- «Descargar en PDF» en cada documento, solo para administradores. El PDF se arma en el celular, sin internet ni librerías (`docPdf`, `docBaja`).
+- Lecturas: 1 al abrir la lista y 1 por documento la primera vez o cuando cambia; después sale de lo guardado en el celular y abre sin internet.
+- `t1.py` y `t2.py`: ahora Más tiene 5 secciones y 18 pantallas.
+
 ## v180 — 2026-12-29 (canal director-de-sistemas): lecturas a la medida, para no agotar la cuota de Firestore
 - Motivo: el 20 dic se agotó la cuota gratis (50,000 lecturas). Medido en Firebase el 29 dic, la v173 casi no bajó las lecturas: cada celular seguía leyendo en vivo TODO el inventario (cada comanda se cobraba una vez por celular), leía dos veces cada platillo (`lineas` abiertas y `lineas` de hoy) y releía todo al volver después de 30 min.
 - `insumos` y las ventas de hoy (`S.hoy`) se leen en vivo SOLO en las pantallas de Más que las usan (`LVS`): corte, cierre, inventario, existencias, conteo, compras, reportes, recetas… Se sueltan 5 min después de salir o al apagar la pantalla.

@@ -97,7 +97,7 @@ with sync_playwright() as p:
     # al recargar, Más abre en las secciones
     pg.evaluate("()=>{S.v='mas';S.sub='rep';draw()}"); pg.reload(); pg.wait_for_timeout(1200)
     pg.evaluate("()=>{S.u={id:'a',nombre:'Jorge',rol:'admin'};S.us={a:S.u};S.v='mas';draw()}"); pg.wait_for_timeout(150)
-    ck(pg.locator('.mg').count() == 4, 'al abrir la app, Más empieza en las secciones')
+    ck(pg.locator('.mg').count() == 5, 'al abrir la app, Más empieza en las secciones')
     print('errores:', errs); print('diálogos:', dl)
     ck(not errs, 'sin errores de JavaScript')
     b.close()
