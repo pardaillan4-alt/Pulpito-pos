@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## v179 (2026-12-29, chat de desarrollo)
+- Agotados: jugos y limonadas (Jugo, Limonada, Naranjada, Piñada, Clamato), refrescos, cervezas y café se agotan uno por uno, o todos con «(todos)».
+- El mesero puede agotar bebidas (solo bebidas) con «🚫 Bebidas agotadas», en Mesas y en la categoría Bebidas del pedido.
+
 ## v178 — 2026-12-29 (chat de desarrollo)
 - Agotados: «Postres» se agota uno por uno (Duraznos en almíbar, Flan napolitano, Chongos zamoranos), más el botón «(todos)» (pedido de Jorge). La lista de platillos separados está en `AGSEP`.
 

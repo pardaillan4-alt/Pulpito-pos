@@ -1,0 +1,41 @@
+# v179: bebidas agotadas una por una; el mesero puede agotar bebidas (y solo bebidas).
+from playwright.sync_api import sync_playwright
+import os, sys
+D = os.path.dirname(os.path.abspath(__file__))
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.normpath(os.path.join(D, '..', '..', 'index.html'))
+FAKE = open(D + '/fakefb.js').read()
+fails = []
+def ck(c, m):
+    print(('OK   ' if c else 'FALLA') + ' ' + m)
+    if not c: fails.append(m)
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    pg = b.new_page(viewport={'width': 400, 'height': 800}); pg.add_init_script(FAKE)
+    pg.route("**/*", lambda r: r.abort() if r.request.url.startswith("http") else r.continue_())
+    errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+    pg.goto("file://" + SRC); pg.wait_for_timeout(1300)
+    pg.evaluate("()=>{S.us={a:{id:'a',nombre:'Jorge',rol:'admin'},ms:{id:'ms',nombre:'Mus',rol:'mesero'}};S.u=S.us.ms;S.v='mesas';draw()}"); pg.wait_for_timeout(150)
+    ck('Bebidas agotadas' in pg.inner_text('#app'), 'el mesero ve el botón en Mesas')
+    pg.get_by_role('button', name='🚫 Bebidas agotadas').click(); pg.wait_for_timeout(150)
+    tx = pg.inner_text('#app')
+    for n in ['Jugo', 'Limonada', 'Naranjada', 'Piñada', 'Clamato', 'Refresco · Coca', 'Cerveza · Victoria', 'Café de olla', 'Agua · Jamaica']:
+        ck(n in tx, 'sale «%s»' % n)
+    ck('Camarones' not in tx and 'Salsas y preparaciones' not in tx, 'no salen platillos ni salsas')
+    pg.get_by_role('button', name='Limonada Disponible').click(); pg.wait_for_timeout(150)
+    ck(pg.evaluate("S.v=='bebag'&&S.ag.has('Jugos y limonadas|Limonada')&&!S.ag.has('Jugos y limonadas|Naranjada')"), 'agota solo la limonada')
+    ck(pg.evaluate("__W.some(x=>x[1]=='agot')"), 'se guarda en la nube')
+    pg.evaluate("()=>{const i=M.findIndex(x=>x.n=='Jugos y limonadas');S.v='mesero';S.mesa='5';S.tk['5']=[];S.f='Bebidas';draw();abrir(i,1);agregar()}"); pg.wait_for_timeout(150)
+    ck(pg.evaluate("!(S.tk['5']||[]).some(l=>/Limonada/.test(l.txt))"), 'la limonada agotada no se puede agregar')
+    pg.evaluate("()=>{S.sh=null;draw()}")
+    ck('Bebidas agotadas (1)' in pg.inner_text('#app'), 'botón también en la categoría Bebidas, con la cuenta')
+    pg.evaluate("()=>{agPon('Mojarra|Frita','x');S.v='bebag';draw()}"); pg.wait_for_timeout(100)
+    tx = pg.inner_text('#app')
+    ck('Agotado ahora (1)' in tx and 'Mojarra' not in tx and 'Todo disponible' not in tx, 'no ve ni puede liberar lo de cocina')
+    pg.get_by_role('button', name='Ya hay').click(); pg.wait_for_timeout(100)
+    ck(pg.evaluate("!S.ag.has('Jugos y limonadas|Limonada')"), '«Ya hay» la libera')
+    pg.get_by_role('button', name='← Volver').click(); pg.wait_for_timeout(100)
+    pg.evaluate("()=>{S.u={id:'c',nombre:'C',rol:'cocina'};S.us.c=S.u;S.v='mesas';draw()}")
+    ck('Bebidas agotadas' not in pg.inner_text('#app'), 'quien ya tiene Agotados no ve el botón extra')
+    ck(not errs, 'sin errores de la página ' + str(errs[:2]))
+    b.close()
+print('FALLAS:', len(fails))
