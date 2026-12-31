@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## v184 (2026-12-31, canal director-de-ia, hilo del costeo): el agua fresca siempre lleva sabor
+- Pedido: Vaso, Jarra 1 lt y Jarra 2 lt de Agua fresca ya no se agregan sin sabor (aviso «Elige el sabor del agua»). La Botella de agua sigue igual, sin sabor.
+- `recDe`: si una línea de agua fresca llega sin sabor (líneas viejas o pedidos por internet), descuenta y costea el promedio de las 4 tandas en lugar del «Jarabe de sabor», que ya no se usa. Así el Reporte de costos ya no marca el agua a $1.93.
+
 ## v183 (2026-12-31, chat de desarrollo)
 - Conteo físico: «Camarón para caldo» pide Crudo y Cocido; lo cocido se convierte a crudo con la preparación «※ Camarón para caldo cocido» (1 kg crudo rinde 0.8 kg cocido, ESTIMADO; corregir en Recetas y costos › Preparaciones).
 
