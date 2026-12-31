@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## v185 (2026-12-31, canal director-de-ia, hilo del costeo): receta de la ensalada verde
+- «Orden de › Ensalada verde» ($85) ya tiene receta, con la que pasó Jorge y gramos ESTIMADOS por porción: lechuga 0.25 pz, jitomate 90 g, pepino 60 g, aguacate 80 g, jícama 80 g, naranja 60 g, piña de lata 0.3 (3 rebanadas) y nuez 10 g. Corregir al pesar en Recetas y costos.
+
 ## v184 (2026-12-31, canal director-de-ia, hilo del costeo): el agua fresca siempre lleva sabor
 - Pedido: Vaso, Jarra 1 lt y Jarra 2 lt de Agua fresca ya no se agregan sin sabor (aviso «Elige el sabor del agua»). La Botella de agua sigue igual, sin sabor.
 - `recDe`: si una línea de agua fresca llega sin sabor (líneas viejas o pedidos por internet), descuenta y costea el promedio de las 4 tandas en lugar del «Jarabe de sabor», que ya no se usa. Así el Reporte de costos ya no marca el agua a $1.93.
