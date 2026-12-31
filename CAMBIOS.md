@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## v183 (2026-12-31, chat de desarrollo)
+- Conteo físico: «Camarón para caldo» pide Crudo y Cocido; lo cocido se convierte a crudo con la preparación «※ Camarón para caldo cocido» (1 kg crudo rinde 0.8 kg cocido, ESTIMADO; corregir en Recetas y costos › Preparaciones).
+
 ## v182 — 2026-12-30 (canal director-de-sistemas): contador de lecturas de Firestore
 - Cada celular cuenta lo que lee y escribe en Firestore y deja su total del día en `config/lecturas`. Sirve para el informe de cada domingo (pedido de Jorge) sin activar facturación en Google.
 - No cambia ninguna pantalla. No lleva nombres ni ventas: solo totales, por hora y por puesto (mesero, cocina, admin).
